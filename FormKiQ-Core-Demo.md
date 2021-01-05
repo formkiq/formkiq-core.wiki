@@ -1,4 +1,3 @@
-# FormKiQ Core Demo
 
 This page describe how to download and install FormKiQ Core. Then demonstrates how to use Command-Line tools to call the FormKiQ API.
 
