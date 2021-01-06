@@ -12,9 +12,9 @@ This page describes how to download and install FormKiQ Core, and also demonstra
 - Download the latest version of [FormKiQ Core](https://github.com/formkiq/formkiq-core/releases)
 - Unzip the file and follow the installation instructions found in [INSTALL.md](https://github.com/formkiq/formkiq-core/blob/master/INSTALL.md)
 
-After installation you need to
-- Check your email for a link and complete setting up your FormKiQ Console account; you must do this before using the API, as you will need to set a new password for your admin user
-- After FormKiQ is installed, you'll need the following CloudFormation Outputs (can be found in the console or as output from the `sam deploy` command):
+After installation, you will need to complete the following two steps before using the API:
+1. Check your email for a link to the FormKiQ Console, where you will be asked to set a new password for your admin user
+2. After FormKiQ is installed, you'll need the following CloudFormation Outputs (can be found in the console or as output from the `sam deploy` command):
 
 
 | Key        | Description           |
