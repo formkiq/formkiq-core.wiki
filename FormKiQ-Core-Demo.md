@@ -1,46 +1,40 @@
 
-This page describe how to download and install FormKiQ Core. Then demonstrates how to use Command-Line tools to call the FormKiQ API.
+This page describes how to download and install FormKiQ Core, and also demonstrates how to use Command-Line tools to call the FormKiQ API.
 
 ## Installation
 
 - Download and install [AWS CLI](https://aws.amazon.com/cli)
 - Install either: cURL or your favorite API Client like [Postman](https://www.postman.com).
-- Optionally Install: [JQ](https://stedolan.github.io/jq) is a command-line JSON processor which can format JSON so it is more readable.
+- Optionally Install: [JQ](https://stedolan.github.io/jq) is a command-line JSON processor which can format JSON so that it is more readable.
 
 ## Deploy FormKiQ Core to AWS
 
 - Download the latest version of [FormKiQ Core](https://github.com/formkiq/formkiq-core/releases)
-- Unzip the file and follow the installation instructions found in [Install.md](https://github.com/formkiq/formkiq-core/blob/master/INSTALL.md)
+- Unzip the file and follow the installation instructions found in [INSTALL.md](https://github.com/formkiq/formkiq-core/blob/master/INSTALL.md)
 
 After installation you need to
 - Check your email for a link and complete setting up your FormKiQ Console account
-- After FormKiQ is installed you'll need the following CloudFormation Outputs (can be found in the console or as output from the `sam deploy` command):
+- After FormKiQ is installed, you'll need the following CloudFormation Outputs (can be found in the console or as output from the `sam deploy` command):
 
 
 | Key        | Description           |
 | ------------- |-------------|
 | CognitoClientId | The Cognito Client Id |
+| ConsoleUrl      | The URL for the FormKiQ Console |
 | HttpApiUrl      | The URL for the API endpoint that uses Cognito authorization      |
 
+*NOTE:* You will need to log in to the FormKiQ Core Console to change your password before you can use the API. (You can find the ConsoleUrl in the Outputs, but it is also emailed to your admin user's email address during the FormKiQ Core installation.)
 
 ## Cognito Authentication
 Shell commands are shown for Unix-based systems. Windows has analogous commands for each.
 
-<strike> 1. Authentication for FormKiQ can be handled through either AWS IAM or Amazon Cognito, for this demo will be using Amazon Cognito.AWS CLI has a bug where it required IAM credentials even though we are authenticating using Amazon Cognito.Setting IAM Authentication Environment Variables to any value fixes the issue.
-
-```
-export AWS_ACCESS_KEY_ID=none
-export AWS_SECRET_ACCESS_KEY=none
-```
-</strike>
-
-2. You can set the AWS Default Region to us-east-1 to avoid needing to append a --region parameter to each request:
+1. You can set the AWS Default Region to us-east-1 to avoid needing to append a --region parameter to each request:
 
 ```
 export AWS_DEFAULT_REGION=us-east-1
 ```
 
-3. Authenticate to FormKiQ Core to receive an Access Token. You will need to use the `EMAIL` and `PASSWORD` you created in step [Deploy FormKiQ Core to AWS](#deploy-formiq-core-to-aws). You will also need the `CognitoClientId` from the CloudFormation Outputs in the same step.
+2. Authenticate to FormKiQ Core to receive an Access Token. You will need to use the `EMAIL` you used when installing, as well as the `PASSWORD` you've set in the FormKiQ Console. You will also need the `CognitoClientId` from the list of CloudFormation Outputs.
 ```
 aws cognito-idp initiate-auth --auth-flow USER_PASSWORD_AUTH \
 --auth-parameters USERNAME=<ADMIN_EMAIL>,PASSWORD=<PASSWORD> --client-id <CognitoClientId>
@@ -57,12 +51,10 @@ The JSON response should return successful response like below:
 }
 ```
 
-4. Using the `AccessToken` value from above, we can create an Environment Variable which we can reuse for all the cURL commands below (skip this step if using an API Client). If you are using an API Client you can add an HTTP Header with key `Authentication` and value of the **ACCESS_TOKEN** instead.
+3. Using the `AccessToken` value from above, we can create an Environment Variable which we can reuse for all the cURL commands below (skip this step if using an API Client like Postman). If you are using an API Client you can add an HTTP Header with key `Authentication` and value of the **ACCESS_TOKEN** instead.
 ```
 export COGNITO_AUTH=ACCESS_TOKEN
 ```
-
-If you are using an API Client you can add an HTTP Header with key `Authorization` and value of the **ACCESS_TOKEN** instead.
 
 To speed up authentication for future sessions, you can use [jq](https://stedolan.github.io/jq/), a command-line JSON processor, to receive an access token and set to an environment variable in one line of code:
 ```
@@ -71,7 +63,7 @@ export COGNITO_AUTH=`aws cognito-idp initiate-auth --auth-flow USER_PASSWORD_AUT
 --client-id <CognitoClientId> | jq -r '.AuthenticationResult.AccessToken'`
 ```
 
-5. Test your Access Token:
+4. Test your Access Token:
 ```
 aws cognito-idp get-user --access-token $COGNITO_AUTH
 ```
@@ -84,7 +76,7 @@ The JSON response should return successful response like below:
 }
 ```
 
-Note: Cognito `ACCESS_TOKEN` are only good for **1 hour**. You either need to run the above login command again. 
+Note: A Cognito `ACCESS_TOKEN` is only good for **1 hour**. For the purposes of this demo, you can run the above login command again if the token expires. 
 
 ## Upload a Document
 
