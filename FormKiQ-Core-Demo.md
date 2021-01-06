@@ -13,17 +13,14 @@ This page describes how to download and install FormKiQ Core, and also demonstra
 - Unzip the file and follow the installation instructions found in [INSTALL.md](https://github.com/formkiq/formkiq-core/blob/master/INSTALL.md)
 
 After installation you need to
-- Check your email for a link and complete setting up your FormKiQ Console account
+- Check your email for a link and complete setting up your FormKiQ Console account; you must do this before using the API, as you will need to set a new password for your admin user
 - After FormKiQ is installed, you'll need the following CloudFormation Outputs (can be found in the console or as output from the `sam deploy` command):
 
 
 | Key        | Description           |
 | ------------- |-------------|
 | CognitoClientId | The Cognito Client Id |
-| ConsoleUrl      | The URL for the FormKiQ Console |
 | HttpApiUrl      | The URL for the API endpoint that uses Cognito authorization      |
-
-*NOTE:* You will need to log in to the FormKiQ Core Console to change your password before you can use the API. (You can find the ConsoleUrl in the Outputs, but it is also emailed to your admin user's email address during the FormKiQ Core installation.)
 
 ## Cognito Authentication
 Shell commands are shown for Unix-based systems. Windows has analogous commands for each.
