@@ -51,9 +51,9 @@ The JSON response should return successful response like below:
 }
 ```
 
-3. Using the `AccessToken` value from above, we can create an Environment Variable which we can reuse for all the cURL commands below (skip this step if using an API Client like Postman). If you are using an API Client you can add an HTTP Header with key `Authentication` and value of the **ACCESS_TOKEN** instead.
+3. Using the `AccessToken` value from above, we can create an Environment Variable which we can reuse for all the cURL commands below (skip this step if using an API Client, like Postman). If you are using an API Client you can add an HTTP Header with key `Authentication` and value of the **ACCESS_TOKEN** instead.
 ```
-export COGNITO_AUTH=ACCESS_TOKEN
+export COGNITO_AUTH=<ACCESS_TOKEN>
 ```
 
 To speed up authentication for future sessions, you can use [jq](https://stedolan.github.io/jq/), a command-line JSON processor, to receive an access token and set to an environment variable in one line of code:
@@ -76,20 +76,29 @@ The JSON response should return successful response like below:
 }
 ```
 
-Note: A Cognito `ACCESS_TOKEN` is only good for **1 hour**. For the purposes of this demo, you can run the above login command again if the token expires. 
+*NOTE:* A Cognito `ACCESS_TOKEN` is only good for **1 hour**. For the purposes of this demo, you can run the above login command again if the token expires. 
+
+### A shortcut for your HTTP API URL
+
+To make this demo easier to copy and paste, we reference an additional Environment Variable, for the HTTP API URL. You can create it the same way you created the COGNITO_AUTH variable:
+```
+export FORMKIQ_API_URL=<FORMKIQ_API_URL>
+```
+As with COGNITO_AUTH, you would skip this step if you are using an API Client, and would replace any occurrence of "$HttpApiUrl" in the Demo URLs with your actual <FORMKIQ_API_URL>.
+
 
 ## Upload a Document
 
-FormKiQ can receive Documents or Data in a variety of formats. 
+FormKiQ can receive documents or data in a variety of formats. 
 
-`Note:` Upload POST requests have a filesize limit of 10 MB. For larger files, use GET /documents/upload endpoints which generates an Amazon S3 Presigned URL you can send a PUT request to. See below as an example. 
+`Note:` Upload POST requests have a filesize limit of 10 MB. For larger files, use GET /documents/upload endpoints which generates an Amazon S3 Presigned URL you can send a PUT request to. See below for an example. 
 
 ### Content
 1. Using cURL, upload the document and add a document tag:
 ```
 curl -X POST -H "Content-Type: application/json" -H "Authorization: $COGNITO_AUTH" \
 -d '{ "path": "user.json","content": "{\"name\":\"John Smith\"}","tags": [{"key": "content","value": "text"}]}' \
-https://<HttpApiUrl>/documents
+"$HttpApiUrl/documents"
 ```
 
 The JSON response should provide a Document ID that can be used to make further API requests:
@@ -113,7 +122,7 @@ VGhpcyBpcyBhIHRlc3QgY29udGVudA==
 ```
 curl -X POST -H "Content-Type: text/plain" -H "Authorization: $COGNITO_AUTH" \
 -d '{ "isBase64":true, "path": "user.json","content": "VGhpcyBpcyBhIHRlc3QgY29udGVudA==","tags": [{"key": "content","value": "text"}]}' \
-https://<HttpApiUrl>/documents
+"$HttpApiUrl/documents"
 ```
 
 The JSON response should provide a Document ID that can be used to make further API requests:
@@ -123,12 +132,12 @@ The JSON response should provide a Document ID that can be used to make further 
 }
 ```
 
-### Large File
+### Large Files
 Upload POST requests have a filesize limit of 10 MB. For larger files, you can get a URL that accepts file sizes up to 5GB.
 
 1. Using cURL, get a document upload url:
 ```
-curl -H "Authorization: $COGNITO_AUTH" https://<HttpApiUrl>/documents/upload
+curl -H "Authorization: $COGNITO_AUTH" "$HttpApiUrl/documents/upload"
 ```
 
 The JSON response contains a URL you can send a "PUT" request to with your file's contents:
@@ -144,17 +153,17 @@ curl -H "Content-Type: text/plain" "https://s3.us-east-1.amazonaws.com/..." --up
 ## Retrieve Document(s)
 1. Run the following cURL command to retrieve documents that have been added today.
 ```
-curl -H "Authorization: $COGNITO_AUTH" "https://<HttpApiUrl>/documents"
+curl -H "Authorization: $COGNITO_AUTH" "$HttpApiUrl/documents"
 ```
 
 You can specify a particular date using:
 ```
-curl -H "Authorization: $COGNITO_AUTH" "https://<HttpApiUrl>/documents?date=2020-05-20"
+curl -H "Authorization: $COGNITO_AUTH" "$HttpApiUrl/documents?date=2020-05-20"
 ```
 
 For a nicer formatting in responses, you can pipe the response to jq.
 ```
-curl -H "Authorization: $COGNITO_AUTH" "https://<HttpApiUrl>/documents" | jq
+curl -H "Authorization: $COGNITO_AUTH" "$HttpApiUrl/documents" | jq
 ```
 
 ```
@@ -176,7 +185,7 @@ curl -H "Authorization: $COGNITO_AUTH" "https://<HttpApiUrl>/documents" | jq
 
 2. Run the following cURL command to retrieve information about a specific document:
 ```
-curl -H "Authorization: $COGNITO_AUTH" "https://<HttpApiUrl>/documents/DOCUMENT_ID"
+curl -H "Authorization: $COGNITO_AUTH" "$HttpApiUrl/documents/<DOCUMENT_ID>"
 ```
 ```
 {
@@ -192,7 +201,7 @@ curl -H "Authorization: $COGNITO_AUTH" "https://<HttpApiUrl>/documents/DOCUMENT_
 
 3. Run the following cURL command to retrieve a url for accessing a document's content:
 ```
-curl -H "Authorization: $COGNITO_AUTH" "https://<HttpApiUrl>/documents/DOCUMENT_ID/url"
+curl -H "Authorization: $COGNITO_AUTH" "$HttpApiUrl/documents/<DOCUMENT_ID>/url"
 ```
 ```
 {
@@ -201,12 +210,13 @@ curl -H "Authorization: $COGNITO_AUTH" "https://<HttpApiUrl>/documents/DOCUMENT_
 }
 ```
 
-You can retrieve this document content using a simple cURL command with only the URL provided in the previous request. There is no Cognito authentication headers required, as the time-sensitive authentication is provided by Cloudfront within the URL parameters.
+You can retrieve this document content using a simple cURL command, using only the URL provided in the previous request. There is no Cognito authentication header required, as the time-sensitive authentication is provided by CloudFront within the URL parameters.
 
 ## Document Search
 1. Run the following cURL command to search by a specific key:
 ```
-curl -X POST -H "Authorization: $COGNITO_AUTH" -d '{"query": {"tag": {"key": "author"}}}' https://<HttpApiUrl>/search
+curl -X POST -H "Authorization: $COGNITO_AUTH" -d '{"query": {"tag": {"key": "author"}}}' \
+"$HttpApiUrl/search"
 ```
 ```
 {
@@ -246,7 +256,8 @@ curl -X POST -H "Authorization: $COGNITO_AUTH" -d '{"query": {"tag": {"key": "au
 2. Run the following cURL command to search by a specific key and value:
 ```
 curl -X POST -H "Authorization: $COGNITO_AUTH" \
--d '{"query": {"tag": {"key": "author", "eq": "Andrzej Niemojewski"}}}' https://<HttpApiUrl>/search
+-d '{"query": {"tag": {"key": "author", "eq": "Andrzej Niemojewski"}}}' \
+"$HttpApiUrl/search"
 ```
 ```
 {
@@ -284,7 +295,8 @@ curl -X POST -H "Authorization: $COGNITO_AUTH" \
 3. Run the following cURL command to search using "Begins With" (which is case sensitive):
 ```
 curl -X POST -H "Authorization: $COGNITO_AUTH" \
--d '{"query": {"tag": {"key": "author","beginsWith":"W"}}}' https://<HttpApiUrl>/search
+-d '{"query": {"tag": {"key": "author","beginsWith":"W"}}}' \
+"$HttpApiUrl/search"
 ```
 ```
 {
@@ -322,12 +334,13 @@ curl -X POST -H "Authorization: $COGNITO_AUTH" \
 ```
 
 ## Tagging Documents
-Document metadata is assigned using tags: a key and an optional value.
+Document metadata is assigned using tags. A tag is made up of a key and an optional value.
 
 1. Run the following cURL command to add a tag to a document:
 ```
 curl -X POST -H "Authorization: $COGNITO_AUTH" \
--d '{"key": "category","value": "test"}' https://<HttpApiUrl>/documents/DOCUMENT_ID/tags
+-d '{"key": "category","value": "test"}' \
+"$HttpApiUrl/documents/<DOCUMENT_ID>/tags"
 ```
 
 ```
@@ -338,7 +351,8 @@ curl -X POST -H "Authorization: $COGNITO_AUTH" \
 
 2. Run the following cURL command to retrieve a document's tags:
 ```
-curl -H "Authorization: $COGNITO_AUTH" https://<HttpApiUrl>/documents/DOCUMENT_ID/tags
+curl -H "Authorization: $COGNITO_AUTH" \
+"$HttpApiUrl/documents/<DOCUMENT_ID>/tags"
 ```
 ```
 {
@@ -373,8 +387,8 @@ FormKiQ API makes use of S3 Versions, which keeps track of any change to a docum
 
 1. Run the following cURL command to view all of the versions of a document:
 ```
-curl -X POST -H "Authorization: $COGNITO_AUTH" \
--d '{"key": "category","value": "test"}' https://<HttpApiUrl>/documents/DOCUMENT_ID/versions
+curl -H "Authorization: $COGNITO_AUTH" \
+"$HttpApiUrl/documents/<DOCUMENT_ID>/versions"
 ```
 ```
 {
@@ -389,8 +403,8 @@ curl -X POST -H "Authorization: $COGNITO_AUTH" \
 
 2. You can access the document content from a specific version by appending the versionId parameter to your content URL request:
 ```
-curl -X POST -H "Authorization: $COGNITO_AUTH" \
--d '{"key": "category","value": "test"}' https://<HttpApiUrl>/documents/DOCUMENT_ID/url?versionId=VERSION_ID
+curl -H "Authorization: $COGNITO_AUTH" \
+"$HttpApiUrl/documents/<DOCUMENT_ID>/url?versionId=<VERSION_ID>
 ```
 ```
 {
