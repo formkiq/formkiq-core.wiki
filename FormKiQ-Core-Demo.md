@@ -5,16 +5,16 @@ This page describes how to download and install FormKiQ Core, and also demonstra
 
 - Download and install [AWS CLI](https://aws.amazon.com/cli)
 - Install either: cURL or your favorite API Client like [Postman](https://www.postman.com).
-- Optionally Install: [JQ](https://stedolan.github.io/jq) is a command-line JSON processor which can format JSON so that it is more readable.
+- Optionally install: [JQ](https://stedolan.github.io/jq), a command-line JSON processor which formats JSON so it is more readable.
 
 ## Deploy FormKiQ Core to AWS
 
-- Download the latest version of [FormKiQ Core](https://github.com/formkiq/formkiq-core/releases)
-- Unzip the file and follow the installation instructions found in [INSTALL.md](https://github.com/formkiq/formkiq-core/blob/master/INSTALL.md)
+1. Download the latest version of [FormKiQ Core](https://github.com/formkiq/formkiq-core/releases)
+2. Unzip the file and follow the installation instructions found in [INSTALL.md](https://github.com/formkiq/formkiq-core/blob/master/INSTALL.md)
 
 After installation, you will need to complete the following two steps before using the API:
 1. Check your email for a link to the FormKiQ Console, where you will be asked to set a new password for your admin user
-2. After FormKiQ is installed, you'll need the following CloudFormation Outputs (can be found in the console or as output from the `sam deploy` command):
+2. After FormKiQ is installed, you'll need the following CloudFormation Outputs (can be found in the [AWS Management Console](https://console.aws.amazon.com/cloudformation/home) or from the output of the `sam deploy` command):
 
 
 | Key        | Description           |
