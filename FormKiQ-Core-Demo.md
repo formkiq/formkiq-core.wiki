@@ -4,7 +4,7 @@ This page describes how to download and install FormKiQ Core, and also demonstra
 ## Installation
 
 - Download and install [AWS CLI](https://aws.amazon.com/cli)
-- Install either: cURL or your favorite API Client like [Postman](https://www.postman.com).
+- Install either: cURL or your favorite API Client, like [Postman](https://www.postman.com).
 - Optionally install: [JQ](https://stedolan.github.io/jq), a command-line JSON processor which formats JSON so it is more readable.
 
 ## Deploy FormKiQ Core to AWS
@@ -48,7 +48,7 @@ The JSON response should return successful response like below:
 }
 ```
 
-3. Using the `AccessToken` value from above, we can create an Environment Variable which we can reuse for all the cURL commands below (skip this step if using an API Client, like Postman). If you are using an API Client you can add an HTTP Header with key `Authentication` and value of the **ACCESS_TOKEN** instead.
+3. Using the `AccessToken` value from above, we can create an Environment Variable which we can reuse for all the cURL commands below (skip this step if using an API Client). If you are using an API Client you can add an HTTP Header with key `Authentication` and value of the **ACCESS_TOKEN** instead.
 ```
 export COGNITO_AUTH=<ACCESS_TOKEN>
 ```
