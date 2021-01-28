@@ -217,7 +217,7 @@ With
 ```
 
 Rebuild the project running:
-``
+```
 sam build
 ```
 
@@ -229,3 +229,5 @@ sam deploy --capabilities CAPABILITY_IAM CAPABILITY_AUTO_EXPAND CAPABILITY_NAMED
 
 ## Test Plugin
 
+
+sam logs -n SNSPayloadLogger --stack-name sam-app2 --region us-east-1
