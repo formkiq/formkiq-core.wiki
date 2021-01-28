@@ -9,10 +9,13 @@ For this plugin we are going to use [AWS Serverless Application Model](https://d
 
 ## Create New Project
 
-In any directory run and select the following options.
+In any directory run:
 ```
 sam init
 ```
+
+The `sam` cli will ask you for a number of different options. You should pick all the options shown below except for **Which runtime would you like to use?**, you can select the language you are most familiar with.
+
 ```
 Which template source would you like to use?
 	1 - AWS Quick Start Templates
@@ -65,4 +68,36 @@ Template selection: 6
     Output Directory: .
 
     Next steps can be found in the README file at ./sam-app/README.md
+```
+
+A `sam-app` project has been created. It is a basic project as it only contains a single [AWS Lambda](https://aws.amazon.com/lambda/). By selecting **Quick Start: SNS**, the lambda function will execute when it receives a message from an SNS Topic.
+
+## Building and Deploying
+
+Now that a SAM Project has been created, let's deploy it to AWS.
+
+Running:
+```
+sam build
+```
+
+Will build the project and generate the following output
+```
+Building codeuri: . runtime: nodejs12.x metadata: {} functions: ['SNSPayloadLogger']
+...
+
+Build Succeeded
+
+Built Artifacts  : .aws-sam/build
+Built Template   : .aws-sam/build/template.yaml
+
+Commands you can use next
+=========================
+[*] Invoke Function: sam local invoke
+[*] Deploy: sam deploy --guided
+```
+
+The project can then be deployed using:
+```
+sam deploy --guided
 ```
