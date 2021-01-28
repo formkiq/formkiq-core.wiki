@@ -12,7 +12,8 @@ For this plugin we are going to use [AWS Serverless Application Model](https://d
 In any directory run and select the following options.
 ```
 sam init
-
+```
+```
 Which template source would you like to use?
 	1 - AWS Quick Start Templates
 	2 - Custom Template Location
