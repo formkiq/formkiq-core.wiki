@@ -203,3 +203,16 @@ With
 ```
   Topic: !Sub "{{resolve:ssm:/formkiq/prod/sns/DocumentEventArn:1}}"
 ```
+
+Lastly, change resource to depend on FormKiQ.
+```
+  SNSPayloadLogger:
+    Type: AWS::Serverless::Function
+```
+
+With
+```
+  SNSPayloadLogger:
+    Type: AWS::Serverless::Function
+    DependsOn: FormKiQ
+```
