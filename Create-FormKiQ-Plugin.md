@@ -101,3 +101,67 @@ The project can then be deployed using:
 ```
 sam deploy --guided
 ```
+
+Select the following options:
+```
+Configuring SAM deploy
+======================
+
+	Looking for config file [samconfig.toml] :  Not found
+
+	Setting default arguments for 'sam deploy'
+	=========================================
+	Stack Name [sam-app]: sam-app
+	AWS Region [us-east-1]:
+	#Shows you resources changes to be deployed and require a 'Y' to initiate deploy
+	Confirm changes before deploy [y/N]:
+	#SAM needs permission to be able to create roles to connect to the resources in your template
+	Allow SAM CLI IAM role creation [Y/n]:
+	Save arguments to configuration file [Y/n]:
+	SAM configuration file [samconfig.toml]:
+	SAM configuration environment [default]:
+
+	Looking for resources needed for deployment: Found!
+
+		Managed S3 bucket: aws-sam-cli-managed-default-samclisourcebucket-1bskr8g39amsn
+		A different default S3 bucket can be set in samconfig.toml
+
+	Saved arguments to config file
+	Running 'sam deploy' for future deployments will use the parameters saved above.
+	The above parameters can be changed by modifying samconfig.toml
+	Learn more about samconfig.toml syntax at
+	https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-config.html
+
+Uploading to sam-app2/6f21042ca6c0c6260c7cba7403387aa8  8724 / 8724.0  (100.00%)
+
+	Deploying with following values
+	===============================
+	Stack name                   : sam-app
+	Region                       : us-east-1
+	Confirm changeset            : False
+	Deployment s3 bucket         : aws-sam-cli-managed-default-samclisourcebucket-1bskr8g39amsn
+	Capabilities                 : ["CAPABILITY_IAM"]
+	Parameter overrides          : {}
+	Signing Profiles             : {}
+
+Initiating deployment
+=====================
+Uploading to sam-app/f3c7bde934e1fda1e3d9741bd61541d6.template  777 / 777.0  (100.00%)
+
+Waiting for changeset to be created..
+
+CloudFormation stack changeset
+
+2021-01-27 18:31:23 - Waiting for stack create/update to complete
+
+CloudFormation events from changeset
+-----------------------------------------------------------------------------------------------------------------
+ResourceStatus               ResourceType                 LogicalResourceId            ResourceStatusReason
+-----------------------------------------------------------------------------------------------------------------
+CREATE_IN_PROGRESS           AWS::SNS::Topic              SimpleTopic                  -
+...
+CREATE_COMPLETE              AWS::CloudFormation::Stack   sam-app                      -
+-----------------------------------------------------------------------------------------------------------------
+
+Successfully created/updated stack - sam-app in us-east-1
+```
