@@ -231,12 +231,13 @@ Now FormKiQ has been added to the project and the lambda has been connected to r
 
 ## Test Plugin
 
-Find the FormKiQ Http Api Url...... explain more
-```
-aws cloudformation describe-stacks --stack-name sam-app2 --region us-east-1
-```
+To test the integration of the lambda with FormKiQ, the first step is to create a document using the FormKiQ api. Then we can look at the lambda logs to see document event executing in our lambda.
+
+In order to call the FormKiQ api, we first need to find the API url. Since the API url was added to the Outputs of the `template.yml` file, running the following command will display the configuration information of the sam-app project and in there you will see the FormKiQ API url under the `HttpApiUrl` key.
 
 ```
+aws cloudformation describe-stacks --stack-name sam-app --region us-east-1
+
 {
     "Stacks": [
         {
@@ -254,10 +255,24 @@ aws cloudformation describe-stacks --stack-name sam-app2 --region us-east-1
 }
 ```
 
+As you can see the FormKiQ API url is https://XXXXXXXXXX.execute-api.us-east-1.amazonaws.com, so using this url and the `curl` command, we can use FormKiQ's `/public/documents` API to create a JSON document.
+
 ```
 curl -X POST -H "Content-Type: application/json" -d '{ "content":"{\"name\":\"John Smith\"}"}' "https://XXXXXXXXXX.execute-api.us-east-1.amazonaws.com/public/documents"
 ```
 
+You should receive a response like the following which contains the `documentId` of the document that was created.
 ```
-sam logs -n SNSPayloadLogger --stack-name sam-app2 --region us-east-1
+{"documentId":"52b1ce4b-3ae7-4b3c-8a9e-4f6451293a7e"}
+```
+
+Now that the document has been added. We need to verify that the lambda function received the document event message. Using the `sam` cli, you can easily see the logs produced by the lambda function, using the command:
+
+```
+sam logs -n SNSPayloadLogger --stack-name sam-app --region us-east-1
+
+2021/01/28/[$LATEST]bd8a1429710441c7a0639638bd00a4b1 2021-01-28T04:56:28.501000 START RequestId: 38039472-c7b4-4350-8872-04077340bc52 Version: $LATEST
+2021/01/28/[$LATEST]bd8a1429710441c7a0639638bd00a4b1 2021-01-28T04:56:28.520000 2021-01-28T04:56:28.502Z	38039472-c7b4-4350-8872-04077340bc52	INFO	{"Records":[{"EventSource":"aws:sns","EventVersion":"1.0","EventSubscriptionArn":"arn:aws:sns:us-east-1:622653865277:sam-app2-FormKiQ-VFZO4JRVW32O-CoreStorage-15CU1GQ019S6X-SnsDocumentEvent-GJB32BVSTTCP:4052fb08-1a84-4c08-aa3c-5de11ac80848","Sns":{"Type":"Notification","MessageId":"cf14f4ee-5f25-5be2-bb95-ac62191ea4bc","TopicArn":"arn:aws:sns:us-east-1:622653865277:sam-app2-FormKiQ-VFZO4JRVW32O-CoreStorage-15CU1GQ019S6X-SnsDocumentEvent-GJB32BVSTTCP","Subject":null,"Message":"{\"siteId\":\"default\",\"documentId\":\"52b1ce4b-3ae7-4b3c-8a9e-4f6451293a7e\",\"s3key\":\"52b1ce4b-3ae7-4b3c-8a9e-4f6451293a7e\",\"s3bucket\":\"formkiq-core-prod-documents-622653865277\",\"type\":\"create\",\"userId\":\"public\",\"content\":\"{\\\"name\\\":\\\"John Smith\\\"}\"}","Timestamp":"2021-01-28T04:56:27.825Z","SignatureVersion":"1","Signature":"NL6asm/0AVxW7fMarzrfoJBbTKww7evZRNnIpigeKGMGRnyjm4UQmMw+ZntudE+VXRjSEhB6DTElT/6rz0/Io4O3aVN9TieoaiEBePThSq939mhrlBQ4Ns84Zqvq/kF3mLHSKJNk676uI1dt4lgVQsRvjPmgWGTeAlxCHBk8f9f38W5MIT0CgP5y+DyMihGtZcK0h474giBmThV3DpbJpgjetgtQuRGsOmfign9KYeGOzjiMqufgoAzoYL7nC7IZFWUZkgbQ2kxJAo0QUyE69z5pFY2BfZCXKY6V9imKwm9kgyDj+padKS6ToMZ5ipt6y5btkT8aDWaoSivO8zcrzA==","SigningCertUrl":"https://sns.us-east-1.amazonaws.com/SimpleNotificationService-010a507c1833636cd94bdb98bd93083a.pem","UnsubscribeUrl":"https://sns.us-east-1.amazonaws.com/?Action=Unsubscribe&SubscriptionArn=arn:aws:sns:us-east-1:622653865277:sam-app2-FormKiQ-VFZO4JRVW32O-CoreStorage-15CU1GQ019S6X-SnsDocumentEvent-GJB32BVSTTCP:4052fb08-1a84-4c08-aa3c-5de11ac80848","MessageAttributes":{"siteId":{"Type":"String","Value":"default"},"type":{"Type":"String","Value":"create"},"userId":{"Type":"String","Value":"public"}}}}]}
+2021/01/28/[$LATEST]bd8a1429710441c7a0639638bd00a4b1 2021-01-28T04:56:28.521000 END RequestId: 38039472-c7b4-4350-8872-04077340bc52
+2021/01/28/[$LATEST]bd8a1429710441c7a0639638bd00a4b1 2021-01-28T04:56:28.521000 REPORT RequestId: 38039472-c7b4-4350-8872-04077340bc52	Duration: 20.21 ms	Billed Duration: 21 ms	Memory Size: 128 MB	Max Memory Used: 65 MB	Init D
 ```
