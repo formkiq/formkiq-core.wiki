@@ -1,6 +1,6 @@
-FormKiQ is built to be extended and customized to be whatever you want it to be. Using FormKiQ's [document events](https://github.com/formkiq/formkiq-core/blob/master/README.md#%EF%B8%8F-document-events), it makes it really easy to automatically perform tasks when documents are created, updated or deleted.
+FormKiQ is built to be extended and customized to be whatever you want it to be. Using FormKiQ's [document events](https://github.com/formkiq/formkiq-core/blob/master/README.md#%EF%B8%8F-document-events) makes it really easy to automatically perform tasks when documents are created, updated or deleted.
 
-For this plugin we are going to build it using the [AWS Serverless Application Model](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html). The AWS Serverless Application Model (AWS SAM) is an open-source framework that you can use to build serverless applications on AWS. Using AWS SAM isn't a requirement for creating a plugin, you can use anything as long as it can subscribe to the document event [AWS SNS Topic](https://docs.aws.amazon.com/sns/). AWS provides a ton of [developer documentation](https://docs.aws.amazon.com/sns/latest/dg/index.html) and it's really easy to integrate this into your existing application.
+We are going to build this plugin using the [AWS Serverless Application Model](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html). The AWS Serverless Application Model (AWS SAM) is an open source framework that you can use to build serverless applications on AWS. Using AWS SAM isn't a requirement for creating a plugin; you can use anything as long as it can subscribe to the document event's [AWS SNS Topic](https://docs.aws.amazon.com/sns/). AWS provides a ton of [developer documentation](https://docs.aws.amazon.com/sns/latest/dg/index.html), and it's really easy to integrate this into your existing application.
 
 All code can be found in [GitHub repository](https://github.com/formkiq/formkiq-core-sam-app).
 
@@ -11,12 +11,12 @@ All code can be found in [GitHub repository](https://github.com/formkiq/formkiq-
 
 ## Create New Project
 
-Creating a SAM project is really easy using the `sam` cli. In any directory run the sam project initialization.
+Creating a SAM project is easy using the SAM CLI. In any directory, run the sam project initialization.
 ```
 sam init
 ```
 
-This will initialize your sam project. The `sam` cli will ask you a number of question on how to configure your project. Sam provides a number of templates for different types of projects as well. This will help you to get up and running really quickly. You should pick all the options shown below except for **Which runtime would you like to use?**. This tutorial will be done in NodeJS, but this tutorial will work for any language, so you can select the language you are most familiar with. Because we are connecting this project to FormKiQ's document event sns topic, it's really important to use the **Quick Start: SNS** template.
+This will initialize your SAM project. The SAM CLI will ask you a number of questions on how to configure your project. SAM provides a number of templates for different types of projects. This will help you to get up and running quickly. In general, you should pick all the options shown below (including leaving certain fields blank for the default values), though you may choose a different option in your project for **Which runtime would you like to use?**. This tutorial will be done in NodeJS, but you can adapt this tutorial easily for any language, so you can select the language you are most familiar with, especially if you choose to add your own custom functionality once we're done. Because we are connecting this project to FormKiQ's document event SNS topic, it's important to use the **Quick Start: SNS** template.
 
 ```
 Which template source would you like to use?
@@ -45,7 +45,7 @@ Which runtime would you like to use?
 	14 - dotnetcore2.1
 Runtime: 1
 
-Project name [sam-app]: sam-app
+Project name [sam-app]:
 
 Cloning app templates from https://github.com/aws/aws-sam-cli-app-templates
 
@@ -72,13 +72,13 @@ Template selection: 6
     Next steps can be found in the README file at ./sam-app/README.md
 ```
 
-The `sam-app` project has now been created. It is a basic project as it only contains a single [AWS Lambda](https://aws.amazon.com/lambda/) based on the **Quick Start: SNS** template. This lambda function will execute when it receives a message from an sns topic and print out the sns message.
+The `sam-app` project has now been created. It is a basic project as it only contains a single [AWS Lambda](https://aws.amazon.com/lambda/) based on the **Quick Start: SNS** template. This lambda function will execute when it receives a message from an SNS topic and will print out the SNS message.
 
 ## Building and Deploying
 
-Now that a SAM Project has been created, let's try deploy it to AWS. This step assumes you have configured your `aws` cli has been configured with an `Access key ID` and `Secret access key`, instructions for configuring can be found [here](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html). It also assumes you have access to deploy sam projects as well.
+Now that the SAM project has been created, let's try deploy it to AWS. This step assumes you have configured your AWS CLI with an `Access key ID` and `Secret access key`. Instructions for configuring can be found [here](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html). We are also assuming you have access to deploy SAM projects as well, which is expected unless you are working within an organization that has various roles within AWS.
 
-Before you can deploy a sam project to AWS, you need to first build the project by running the following command in the project directory.
+Before you can deploy a SAM project to AWS, you need to first build the project. You can do this by running the following command in the project directory:
 ```
 sam build
 ```
@@ -99,12 +99,12 @@ Commands you can use next
 [*] Deploy: sam deploy --guided
 ```
 
-Now that the project has been built successfully The project can then be deployed using the command:
+Now that the project has been built successfully, the project can be deployed using the following command:
 ```
 sam deploy --guided 
 ```
 
-Running the deploy command will ask a number of deployment questions. Use the answers below as a guided response.
+Running this deploy command will ask a number of deployment questions. Use the defaults, as shown below, as a guided response.
 ```
 Configuring SAM deploy
 ======================
@@ -113,7 +113,7 @@ Configuring SAM deploy
 
 	Setting default arguments for 'sam deploy'
 	=========================================
-	Stack Name [sam-app]: sam-app
+	Stack Name [sam-app]:
 	AWS Region [us-east-1]:
 	#Shows you resources changes to be deployed and require a 'Y' to initiate deploy
 	Confirm changes before deploy [y/N]:
@@ -162,11 +162,9 @@ CREATE_COMPLETE              AWS::CloudFormation::Stack   sam-app               
 Successfully created/updated stack - sam-app in us-east-1
 ```
 
-Now that the `sam-app` has been successfully deployed, let's add FormKiQ to the project.
-
 ## Add FormKiQ to Project
 
-Now that we've been able to deploy our sam project. The next step is to add FormKiQ to the project.
+Now that `sam-app` has been successfully deployed, let's add FormKiQ to the project.
 
 - Download latest version of formkiq-core-X.X.X.zip from https://github.com/formkiq/formkiq-core/releases
 - unzip formkiq-core-X.X.X.zip into a formkiq-core directory under sam-app project folder.
