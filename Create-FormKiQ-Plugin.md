@@ -216,9 +216,16 @@ With
     DependsOn: FormKiQ
 ```
 
+Rebuild the project running:
 ``
 sam build
 ```
+
+Once the build has completed successfully, deploy the project to AWS.
+
 ```
 sam deploy --capabilities CAPABILITY_IAM CAPABILITY_AUTO_EXPAND CAPABILITY_NAMED_IAM
 ```
+
+## Test Plugin
+
