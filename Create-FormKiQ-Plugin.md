@@ -2,6 +2,8 @@ FormKiQ is built to be extended and customized to be whatever you want it to be.
 
 For this plugin we are going to use [AWS Serverless Application Model](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html). The AWS Serverless Application Model (AWS SAM) is an open-source framework that you can use to build serverless applications on AWS. Using AWS SAM isn't a requirement for creating a plugin, you can use anything as long as it can subscribe to the document event [AWS SNS Topic](https://aws.amazon.com/sns).
 
+All code can be found in this [GitHub repository](https://github.com/formkiq/formkiq-core-sam-app).
+
 ## Requirements
 
 - Download and install [AWS CLI](https://aws.amazon.com/cli)
