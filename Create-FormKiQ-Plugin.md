@@ -203,7 +203,7 @@ With
   Topic: !GetAtt FormKiQ.Outputs.SnsDocumentEventArn
 ```
 
-Lastly, change resource to depend on FormKiQ.
+Change resource to depend on FormKiQ.
 ```
   SNSPayloadLogger:
     Type: AWS::Serverless::Function
@@ -214,6 +214,14 @@ With
   SNSPayloadLogger:
     Type: AWS::Serverless::Function
     DependsOn: FormKiQ
+```
+
+At the end add:
+```
+Outputs:
+  HttpApiUrl:
+    Description: "The URL for the API endpoint that uses Cognito authorization"
+    Value: !GetAtt FormKiQ.Outputs.HttpApiUrl
 ```
 
 Rebuild the project running:
@@ -229,5 +237,33 @@ sam deploy --capabilities CAPABILITY_IAM CAPABILITY_AUTO_EXPAND CAPABILITY_NAMED
 
 ## Test Plugin
 
+Find the FormKiQ Http Api Url...... explain more
+```
+aws cloudformation describe-stacks --stack-name sam-app2 --region us-east-1
+```
 
+```
+{
+    "Stacks": [
+        {
+            "StackName": "sam-app",
+            ...
+            "Outputs": [
+                {
+                    "OutputKey": "HttpApiUrl",
+                    "OutputValue": "https://XXXXXXXXXX.execute-api.us-east-1.amazonaws.com",
+                    "Description": "The URL for the API endpoint that uses Cognito authorization"
+                }
+            ]
+        }
+    ]
+}
+```
+
+```
+curl -X POST -H "Content-Type: application/json" -d '{ "content":"{\"name\":\"John Smith\"}"}' "https://XXXXXXXXXX.execute-api.us-east-1.amazonaws.com/public/documents"
+```
+
+```
 sam logs -n SNSPayloadLogger --stack-name sam-app2 --region us-east-1
+```
