@@ -180,7 +180,7 @@ First edit the `template.yml` file and delete the `SimpleTopic` resources which 
     Type: AWS::SNS::Topic
 ```
 
-With (replacing <YOUR_EMAIL_ADDRESS> with your email address)
+Now insert the FormKiQ resource block (shown below), in the same place in the `SimpleTopic` resource was (keeping the same indentation and replacing <YOUR_EMAIL_ADDRESS> with your email address). This block will import the template.yaml file that comes with FormKiQ that was added to the sam-app project when you unzipped the formkiq-core zip file.
 ```
   FormKiQ:
     Type: AWS::Serverless::Application
@@ -190,30 +190,25 @@ With (replacing <YOUR_EMAIL_ADDRESS> with your email address)
         AdminEmail: <YOUR_EMAIL_ADDRESS>
 ```
 
-Next Replace change the lambda SNS topic to FormKiQ's Document Event SNS Topic.
+Next change the lambda function to use FormKiQ's document event SNS topic, instead of the SimpleTopic.
+
+Change
 ```
   Topic: !Ref SimpleTopic
 ```
-
-With
+to
 ```
   Topic: !GetAtt FormKiQ.Outputs.SnsDocumentEventArn
 ```
 
-Change resource to depend on FormKiQ.
-```
-  SNSPayloadLogger:
-    Type: AWS::Serverless::Function
-```
-
-With
+The next change is that we need to make sure that the FormKiQ resource is created before our lambda, otherwise sam will try and attach the lambda function to the SNS topic, before the topic has been created. In order to do that, we need to add a `DependsOn` block to the lambda function as shown below.
 ```
   SNSPayloadLogger:
     Type: AWS::Serverless::Function
     DependsOn: FormKiQ
 ```
 
-At the end add:
+Lastly, to test the plugin we'll need the FormKiQ API url. The easiest way to get the url is by adding an `Outputs` at the bottom of the template.yml file, add:
 ```
 Outputs:
   HttpApiUrl:
@@ -221,16 +216,18 @@ Outputs:
     Value: !GetAtt FormKiQ.Outputs.HttpApiUrl
 ```
 
-Rebuild the project running:
+Now that the template.yml has been updated, the project needs to be build again by running:
 ```
 sam build
 ```
 
-Once the build has completed successfully, deploy the project to AWS.
+Once the build has completed successfully, deploy the changes to AWS.
 
 ```
 sam deploy --capabilities CAPABILITY_IAM CAPABILITY_AUTO_EXPAND CAPABILITY_NAMED_IAM
 ```
+
+Now FormKiQ has been added to the project and the lambda has been connected to receive all document events. The next step is to test it.
 
 ## Test Plugin
 
