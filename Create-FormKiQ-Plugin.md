@@ -165,3 +165,41 @@ CREATE_COMPLETE              AWS::CloudFormation::Stack   sam-app               
 
 Successfully created/updated stack - sam-app in us-east-1
 ```
+
+Now that the `sam-app` has been successfully deployed, FormKiQ can now be added to the application.
+
+## Add FormKiQ to Project
+
+We will not add FormKiQ to our application.
+
+- Download latest version of formkiq-core-X.X.X.zip from https://github.com/formkiq/formkiq-core/releases
+- unzip formkiq-core-X.X.X.zip into the root of your sam-app
+
+Edit `template.yml`
+
+Replace
+```
+  SimpleTopic:
+    Type: AWS::SNS::Topic
+```
+
+With (replacing <YOUR_EMAIL_ADDRESS> with your email address)
+```
+  FormKiQ:
+    Type: AWS::Serverless::Application
+    Properties:
+      Location: formkiq-core/template.yaml
+      Parameters:
+        AdminEmail: <YOUR_EMAIL_ADDRESS>
+        AppEnvironment: prod
+```
+
+Next Replace change the lambda SNS topic to FormKiQ's Document Event SNS Topic.
+```
+  Topic: !Ref SimpleTopic
+```
+
+With
+```
+  Topic: !Sub "{{resolve:ssm:/formkiq/prod/sns/DocumentEventArn:1}}"
+```
