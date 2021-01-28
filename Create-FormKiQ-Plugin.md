@@ -173,7 +173,7 @@ Now that the `sam-app` has been successfully deployed, FormKiQ can now be added 
 We will not add FormKiQ to our application.
 
 - Download latest version of formkiq-core-X.X.X.zip from https://github.com/formkiq/formkiq-core/releases
-- unzip formkiq-core-X.X.X.zip into the root of your sam-app
+- unzip formkiq-core-X.X.X.zip into the a formkiq-core directory under sam-app.
 
 Edit `template.yml`
 
