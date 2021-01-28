@@ -191,7 +191,6 @@ With (replacing <YOUR_EMAIL_ADDRESS> with your email address)
       Location: formkiq-core/template.yaml
       Parameters:
         AdminEmail: <YOUR_EMAIL_ADDRESS>
-        AppEnvironment: prod
 ```
 
 Next Replace change the lambda SNS topic to FormKiQ's Document Event SNS Topic.
@@ -201,7 +200,7 @@ Next Replace change the lambda SNS topic to FormKiQ's Document Event SNS Topic.
 
 With
 ```
-  Topic: !Sub "{{resolve:ssm:/formkiq/prod/sns/DocumentEventArn:1}}"
+  Topic: !GetAtt FormKiQ.Outputs.SnsDocumentEventArn
 ```
 
 Lastly, change resource to depend on FormKiQ.
