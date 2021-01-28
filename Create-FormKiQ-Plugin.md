@@ -99,7 +99,7 @@ Commands you can use next
 
 The project can then be deployed using:
 ```
-sam deploy --guided
+sam deploy --guided 
 ```
 
 Select the following options:
@@ -215,4 +215,11 @@ With
   SNSPayloadLogger:
     Type: AWS::Serverless::Function
     DependsOn: FormKiQ
+```
+
+``
+sam build
+```
+```
+sam deploy --capabilities CAPABILITY_IAM CAPABILITY_AUTO_EXPAND CAPABILITY_NAMED_IAM
 ```
