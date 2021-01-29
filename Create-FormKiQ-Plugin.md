@@ -166,19 +166,20 @@ Successfully created/updated stack - sam-app in us-east-1
 
 Now that `sam-app` has been successfully deployed, let's add FormKiQ to the project.
 
-- Download latest version of formkiq-core-X.X.X.zip from https://github.com/formkiq/formkiq-core/releases
-- unzip formkiq-core-X.X.X.zip into a formkiq-core directory under sam-app project folder.
+1. download the latest version of formkiq-core-X.X.X.zip from https://github.com/formkiq/formkiq-core/releases
+2. unzip formkiq-core-x.x.x.zip into a directory named `formkiq-core`, under the `sam-app` project folder; this name and location, `./sam-app/formkiq-core` needs to be exact for our SAM project to find the files it needs
 
-Inside the sam-app project folder you'll find the template.yml file. This file is used by sam to deploy resources to your aws account. If you look inside the template.yml file you'll see there are 2 resources currently deployed, a lambda function and a sns topic. We are going to add FormKiQ and a resource and change the sns topic used to the document event sns topic in FormKiQ.
+Inside the `sam-app` project folder, you'll find the template.yml file. This file is used by SAM to deploy resources to your AWS account. If you look inside the template.yml file, you'll see that there are two resources currently deployed, a Lambda function and an SNS topic. We are going to add FormKiQ as a resource, and then change the SNS topic used by default to the Document Event SNS topic that is triggered by FormKiQ.
 
-First edit the `template.yml` file and delete the `SimpleTopic` resources which is the following block.
+First, edit the `template.yml` file and replace the following `SimpleTopic` block:
 
 ```
   SimpleTopic:
     Type: AWS::SNS::Topic
 ```
 
-Now insert the FormKiQ resource block (shown below), in the same place in the `SimpleTopic` resource was (keeping the same indentation and replacing <YOUR_EMAIL_ADDRESS> with your email address). This block will import the template.yaml file that comes with FormKiQ that was added to the sam-app project when you unzipped the formkiq-core zip file.
+with the FormKiQ resource block show below:
+
 ```
   FormKiQ:
     Type: AWS::Serverless::Application
@@ -188,25 +189,26 @@ Now insert the FormKiQ resource block (shown below), in the same place in the `S
         AdminEmail: <YOUR_EMAIL_ADDRESS>
 ```
 
-Next change the lambda function to use FormKiQ's document event SNS topic, instead of the SimpleTopic.
+be sure to replace <YOUR_EMAIL_ADDRESS> with your email address), and make sure the indentation is the same. This block will import the template.yaml file that comes with FormKiQ, which was added to the `sam-app` project when you extracted the `formkiq-core-X.X.X.zip` into the `formkiq-core` folder inside your project.
 
-Change
+Next, adjust the Lambda function instructions to use FormKiQ's Document Event SNS topic, instead of SimpleTopic:
+
 ```
   Topic: !Ref SimpleTopic
 ```
-to
+changes to:
 ```
   Topic: !GetAtt FormKiQ.Outputs.SnsDocumentEventArn
 ```
 
-The next change is that we need to make sure that the FormKiQ resource is created before our lambda, otherwise sam will try and attach the lambda function to the SNS topic, before the topic has been created. In order to do that, we need to add a `DependsOn` block to the lambda function as shown below.
+The next change we need is to make sure that the FormKiQ resource is created *before* our lambda; if not, SAM will try and attach the Lambda function to the SNS topic before the topic has been created. We can set the order by adding a `DependsOn` block to the Lambda function as shown below, within the `SNSPayloadLogger` block:
 ```
   SNSPayloadLogger:
     Type: AWS::Serverless::Function
     DependsOn: FormKiQ
 ```
 
-Lastly, to test the plugin we'll need the FormKiQ API url. The easiest way to get the url is by adding an `Outputs` at the bottom of the template.yml file, add:
+The last change we need to make in the template file is a way of retrieving the FormKiQ API URL we'll need for testing our plugin. The easiest way to get that URL is by adding an `Outputs` at the bottom of the template.yml file. At the bottom of the file, add the following:
 ```
 Outputs:
   HttpApiUrl:
@@ -214,18 +216,18 @@ Outputs:
     Value: !GetAtt FormKiQ.Outputs.HttpApiUrl
 ```
 
-Now that the template.yml has been updated, the project needs to be build again by running:
+Now that the template.yml has been updated, the project needs to be built again by running this command:
 ```
 sam build
 ```
 
-Once the build has completed successfully, deploy the changes to AWS.
+Once the build has completed successfully, we can deploy the changes to AWS:
 
 ```
 sam deploy --capabilities CAPABILITY_IAM CAPABILITY_AUTO_EXPAND CAPABILITY_NAMED_IAM
 ```
 
-Now FormKiQ has been added to the project and the lambda has been connected to receive all document events. The next step is to test it.
+Now FormKiQ has been added to the project, and the Lambda has been connected to receive all document events. Now we are ready to test it.
 
 ## Test Plugin
 
