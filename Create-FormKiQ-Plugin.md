@@ -231,13 +231,16 @@ Now FormKiQ has been added to the project, and the Lambda has been connected to 
 
 ## Test Plugin
 
-To test the integration of the lambda with FormKiQ, the first step is to create a document using the FormKiQ api. Then we can look at the lambda logs to see document event executing in our lambda.
+To test the integration of the Lambda function with FormKiQ, our first step is to create a document using the FormKiQ API. We will then be able to look at the Lambda logs to see the Document Event executing in our Lambda.
 
-In order to call the FormKiQ api, we first need to find the API url. Since the API url was added to the Outputs of the `template.yml` file, running the following command will display the configuration information of the sam-app project and in there you will see the FormKiQ API url under the `HttpApiUrl` key.
+In order to call the FormKiQ API, we first need to retrieve the API URL. Since the API URL was added to the Outputs of the `template.yml` file, running the following command will display the configuration information of the `sam-app` project, and within that you will see the FormKiQ API URL under the `HttpApiUrl` key.
 
 ```
 aws cloudformation describe-stacks --stack-name sam-app --region us-east-1
+```
 
+This should return the following:
+```
 {
     "Stacks": [
         {
@@ -255,32 +258,33 @@ aws cloudformation describe-stacks --stack-name sam-app --region us-east-1
 }
 ```
 
-As you can see the FormKiQ API url is https://XXXXXXXXXX.execute-api.us-east-1.amazonaws.com, so using this url and the `curl` command, we can use FormKiQ's `/public/documents` API to create a JSON document.
+As you can see, the FormKiQ API url is something like https://XXXXXXXXXX.execute-api.us-east-1.amazonaws.com; using the URL from the output along with the `curl` command, we can use FormKiQ's `/public/documents` API to create a JSON document:
 
 ```
-curl -X POST -H "Content-Type: application/json" -d '{ "content":"{\"name\":\"John Smith\"}"}' "https://XXXXXXXXXX.execute-api.us-east-1.amazonaws.com/public/documents"
+curl -X POST -H "Content-Type: application/json" \
+-d '{ "content":"{\"name\":\"John Smith\"}"}' \
+"https://XXXXXXXXXX.execute-api.us-east-1.amazonaws.com/public/documents"
 ```
 
-You should receive a response like the following which contains the `documentId` of the document that was created.
+You should receive a response that contains the `documentId` of the document that was created, much like this:
 ```
 {"documentId":"52b1ce4b-3ae7-4b3c-8a9e-4f6451293a7e"}
 ```
 
-Now that the document has been added. We need to verify that the lambda function received the document event message. Using the `sam` cli, you can easily see the logs produced by the lambda function, using the command:
-
+Now that the document has been added, we need to verify that the Lambda function received the Document Event message. Using the SAM CLI, you can easily see the logs produced by the Lambda function, using the following command:
 ```
 sam logs -n SNSPayloadLogger --stack-name sam-app --region us-east-1
 ```
 
-You should see something like the following below in the output. You'll see information like the:
+You should see information similar to this:
 
-<summary>
-...
+```
+[...]
 INFO	{"Records":[{"EventSource":"aws:sns","EventVersion":"1.0","EventSubscriptionArn":"arn:aws:sns:us-east-1:622653865277:sam-app-FormKiQ-VFZO4JRVW32O-CoreStorage-15CU1GQ019S6X-SnsDocumentEvent-GJB32BVSTTCP:4052fb08-1a84-4c08-aa3c-5de11ac80848","Sns":{"Type":"Notification","MessageId":"cf14f4ee-5f25-5be2-bb95-ac62191ea4bc","TopicArn":"arn:aws:sns:us-east-1:622653865277:sam-app-FormKiQ-VFZO4JRVW32O-CoreStorage-15CU1GQ019S6X-SnsDocumentEvent-GJB32BVSTTCP","Subject":null,"Message":"{\"siteId\":\"default\",\"documentId\":\"52b1ce4b-3ae7-4b3c-8a9e-4f6451293a7e\",\"s3key\":\"52b1ce4b-3ae7-4b3c-8a9e-4f6451293a7e\",\"s3bucket\":\"formkiq-core-prod-documents-622653865277\",\"type\":\"create\",\"userId\":\"public\",\"content\":\"{\\\"name\\\":\\\"John Smith\\\"}\"}","Timestamp":"2021-01-28T04:56:27.825Z","SignatureVersion":"1","Signature":"NL6asm/0AVxW7fMarzrfoJBbTKww7evZRNnIpigeKGMGRnyjm4UQmMw+ZntudE+VXRjSEhB6DTElT/6rz0/Io4O3aVN9TieoaiEBePThSq939mhrlBQ4Ns84Zqvq/kF3mLHSKJNk676uI1dt4lgVQsRvjPmgWGTeAlxCHBk8f9f38W5MIT0CgP5y+DyMihGtZcK0h474giBmThV3DpbJpgjetgtQuRGsOmfign9KYeGOzjiMqufgoAzoYL7nC7IZFWUZkgbQ2kxJAo0QUyE69z5pFY2BfZCXKY6V9imKwm9kgyDj+padKS6ToMZ5ipt6y5btkT8aDWaoSivO8zcrzA==","SigningCertUrl":"https://sns.us-east-1.amazonaws.com/SimpleNotificationService-010a507c1833636cd94bdb98bd93083a.pem","UnsubscribeUrl":"https://sns.us-east-1.amazonaws.com/?Action=Unsubscribe&SubscriptionArn=arn:aws:sns:us-east-1:622653865277:sam-app-FormKiQ-VFZO4JRVW32O-CoreStorage-15CU1GQ019S6X-SnsDocumentEvent-GJB32BVSTTCP:4052fb08-1a84-4c08-aa3c-5de11ac80848","MessageAttributes":{"siteId":{"Type":"String","Value":"default"},"type":{"Type":"String","Value":"create"},"userId":{"Type":"String","Value":"public"}}}}]}`
-...
-</summary>
+[...]
+```
 
-Extracting the `Message` payload you'll see the document event information.
+Extracting the `Message` payload you can see the document event information:
 ```
 {
   "siteId": "default",
@@ -293,4 +297,6 @@ Extracting the `Message` payload you'll see the document event information.
 }
 ```
 
-From the `Message`, you can see that this was a *create* type of message and you can see the documentId, and the contents of the message we sent. This makes it really easy to create your own custom workflows and integrations with your only limitation is your imagination.
+From the Message object, you can see that this was a *create* type of message and you can see the documentId along with the contents of the message we sent. Our sample plugin simply logs the receipt of the message, but you have full control over what your Lambda can do. For instance, you can take that information and POST it to a third-party webhook, sending the data to one or more downstream applications. You could also take the content of the message and send it to another service within AWS.
+
+With SAM CLI's easy-to-use process and FormKiQ's robust document management, the only limitation for custom workflows and integrations is your imagination!
