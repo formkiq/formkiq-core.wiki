@@ -6,7 +6,7 @@ FormKiQ OpenAPI Spec
 ### [FormKiQ Core Demo](https://github.com/formkiq/formkiq-core/wiki/FormKiQ-Core-Demo)
 DIY FormKiQ Demo
 
-### [Create FormKiQ Plugin](https://github.com/formkiq/formkiq-core/wiki/Create-FormKiQ-Plugin)
+### [Create Your First FormKiQ Plugin](https://github.com/formkiq/formkiq-core/wiki/Create-Your-First-FormKiQ-Plugin)
 Instructions on how to build a FormKiQ Plugin
 
 ### [Building from source](https://github.com/formkiq/formkiq-core/wiki/Building-from-source)
