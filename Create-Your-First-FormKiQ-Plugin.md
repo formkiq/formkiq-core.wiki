@@ -1,4 +1,8 @@
-FormKiQ is built to be extended and customized to be whatever you want it to be. Using FormKiQ's [document events](https://github.com/formkiq/formkiq-core/blob/master/README.md#%EF%B8%8F-document-events) makes it really easy to automatically perform tasks when documents are created, updated or deleted.
+FormKiQ is built to be extended and customized to be whatever you want it to be. Using FormKiQ's [Document Events](https://github.com/formkiq/formkiq-core/blob/master/README.md#%EF%B8%8F-document-events) makes it really easy to automatically perform tasks when documents are created, updated or deleted.
+
+Our example will show how you can quickly and easily create a serverless application that will install FormKiQ and add a Lambda that will listen for when a document is added, updated, or removed via Amazon Simple Notification Service (SNS).
+
+![Serverless Application Flow](https://raw.githubusercontent.com/formkiq/formkiq-core/master/SAM-CLI-with-FormKiQ-Document-Event.png)
 
 We are going to build this plugin using the [AWS Serverless Application Model](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html). The AWS Serverless Application Model (AWS SAM) is an open source framework that you can use to build serverless applications on AWS. Using AWS SAM isn't a requirement for creating a plugin; you can use anything as long as it can subscribe to the document event's [AWS SNS Topic](https://docs.aws.amazon.com/sns/). AWS provides a ton of [developer documentation](https://docs.aws.amazon.com/sns/latest/dg/index.html), and it's really easy to integrate this into your existing application.
 
