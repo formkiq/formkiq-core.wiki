@@ -6,7 +6,7 @@ Public URLs are disabled by default and can be enabled through the CloudFormatio
 
 ### Documents
 
-* [Get Document Listing](api/documents/get_documents.md) : `GET /documents`
+* [Get Document Listing](#Get-Document-Listing) : `GET /documents`
 * [Create New Document](api/documents/post_documents.md) : `POST /documents`
 * [Get Document by Id](api/documents/get_documents_id.md) : `GET /documents/{documentId}`
 * [Update Document](api/documents/patch_documents_id.md) : `PATCH /documents/{documentId}`
@@ -33,3 +33,69 @@ Public URLs are disabled by default and can be enabled through the CloudFormatio
 
 * [Version](api/misc/get_version.md) : `GET /version`
 * [Sites](api/misc/get_sites.md) : `GET /sites`
+
+
+
+
+## API Details
+
+### Get Document Listing
+Returns a list of documents order by inserted date desc.
+
+**URL** : `/documents`
+
+**Method** : `GET`
+
+**Auth required** : YES
+
+**Parameters**
+|Parameter|Description|
+|--------------|--------------------------|
+| date | The inserted date of documents to return (yyyy-MM-dd) |
+| tz | The timezone the date parameter is in (-0600) |
+| next | Token to get the next set of documents |
+| previous | Token to get the previous set of documents |
+| siteId | Site Identifer |
+| limit | The number of documents to return |
+
+## Success Response
+
+**Code** : `200 OK`
+
+**Content example**
+
+```json
+{
+  "next": "string",
+  "previous": "string",
+  "documents": [
+    {
+      "siteId": "string",
+      "path": "string",
+      "insertedDate": "2022-04-08T21:48:43.494Z",
+      "checksum": "string",
+      "documentId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "contentType": "string",
+      "userId": "string",
+      "contentLength": 0,
+      "versionId": "string"
+    }
+  ]
+}
+```
+
+## Error Response
+
+**Condition** : If 'username' and 'password' combination is wrong.
+
+**Code** : `400 BAD REQUEST`
+
+**Content** :
+
+```json
+{
+    "non_field_errors": [
+        "Unable to login with provided credentials."
+    ]
+}
+```
