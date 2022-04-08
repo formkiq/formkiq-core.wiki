@@ -7,7 +7,7 @@ Public URLs are disabled by default and can be enabled through the CloudFormatio
 ### Documents
 
 * [Get Document Listing](#Get-Document-Listing) : `GET /documents`
-* [Create New Document](api/documents/post_documents.md) : `POST /documents`
+* [Create New Document](#Create-New-Document) : `POST /documents`
 * [Get Document by Id](api/documents/get_documents_id.md) : `GET /documents/{documentId}`
 * [Update Document](api/documents/patch_documents_id.md) : `PATCH /documents/{documentId}`
 * [Delete Document](api/documents/delete_documents_id.md) : `DELETE /documents/{documentId}`
@@ -79,6 +79,81 @@ Returns a list of documents order by inserted date desc.
       "userId": "string",
       "contentLength": 0,
       "versionId": "string"
+    }
+  ]
+}
+```
+
+### Create New Document
+
+Creates a new Document.
+
+**URL** : `/documents`
+
+**Method** : `POST`
+
+**Auth required** : YES
+
+**Parameters**
+|Parameter|Description|
+|--------------|--------------------------|
+| siteId | Site Identifer |
+
+**Data constraints**
+
+```json
+{
+  "path": "string",
+  "contentType": "string",
+  "isBase64": true,
+  "content": "string",
+  "tags": [
+    {
+      "key": "string",
+      "value": "string"
+    }
+  ],
+  "documents": [
+    {
+      "path": "string",
+      "contentType": "string",
+      "isBase64": true,
+      "content": "string",
+      "tags": [
+        {
+          "key": "string",
+          "value": "string"
+        }
+      ]
+    }
+  ]
+}
+```
+
+**Data example**
+
+```json
+{
+    "username": "iloveauth@example.com",
+    "password": "abcd1234"
+}
+```
+
+## Success Response
+
+**Code** : `200 OK`
+
+**Content example**
+
+```json
+{
+  "documentId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "siteId": "string",
+  "uploadUrl": "string",
+  "documents": [
+    {
+      "documentId": "string",
+      "uploadUrl": "string"
     }
   ]
 }
