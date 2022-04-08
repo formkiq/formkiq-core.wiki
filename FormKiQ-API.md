@@ -8,31 +8,31 @@ Public URLs are disabled by default and can be enabled through the CloudFormatio
 
 * [Get Document Listing](#Get-Document-Listing) : `GET /documents`
 * [Create New Document](#Create-New-Document) : `POST /documents`
-* [Get Document by Id](api/documents/get_documents_id.md) : `GET /documents/{documentId}`
-* [Update Document](api/documents/patch_documents_id.md) : `PATCH /documents/{documentId}`
-* [Delete Document](api/documents/delete_documents_id.md) : `DELETE /documents/{documentId}`
-* [Get Versions of Document](api/documents/get_documents_versions.md) : `GET /documents/{documentId}/versions`
-* [Get Content of Document](api/documents/get_documents_content.md) : `GET /documents/{documentId}/content`
-* [Get Download URL for Id](api/documents/get_documents_download_url.md) : `GET /documents/{documentId}/url`
-* [Get Upload URL](api/documents/get_documents_upload_url.md) : `GET /documents/upload`
-* [Get Upload URL for ID](api/documents/get_documents_upload_url_id.md) : `GET /documents/{documentId}/upload`
+* [Get Document by Id](#Get-Document-by-Id) : `GET /documents/{documentId}`
+* [Update Document](#Update-Document) : `PATCH /documents/{documentId}`
+* [Delete Document](#Delete-Document) : `DELETE /documents/{documentId}`
+* [Get Document Versions](#Get-Document-Versions) : `GET /documents/{documentId}/versions`
+* [Get Document Content](#Get-Document-Content) : `GET /documents/{documentId}/content`
+* [Get Document Download URL](#Get-Document-Download-Url) : `GET /documents/{documentId}/url`
+* [Get Document Upload URL](#Get-Document-Upload-Url) : `GET /documents/upload`
+* [Get Document Upload URL for ID](#Get-DocumentId-Upload-Url) : `GET /documents/{documentId}/upload`
 
 ### Document Tags
-* [Get Tags of Document](api/documents/get_documents_tags.md) : `GET /documents/{documentId}/tags`
-* [Add Tag(s) to Document](api/documents/get_documents_tags.md) : `POST /documents/{documentId}/tags`
-* [Get Document Tag by Key](api/documents/get_documents_tag.md) : `GET /documents/{documentId}/tags/{tagKey}`
-* [Replace Document Tag Value](api/documents/put_documents_tag.md) : `PUT /documents/{documentId}/tags/{tagKey}`
-* [Delete Document Tag](api/documents/delete_documents_tag.md) : `DELETE /documents/{documentId}/tags/{tagKey}`
-* [Delete Document Tag Value](api/documents/delete_documents_tag_value.md) : `DELETE /documents/{documentId}/tags/{tagKey}/{tagValue}`
+* [Get Tags For Document](#Get-Tags-For-Document) : `GET /documents/{documentId}/tags`
+* [Add Tag(s) to Document](#Add-Tags-to-Document) : `POST /documents/{documentId}/tags`
+* [Get Document Tag by Key](#Get-Document-Tag-By-Key) : `GET /documents/{documentId}/tags/{tagKey}`
+* [Update Document Tag Value](#Update-Document-Tag-Value) : `PUT /documents/{documentId}/tags/{tagKey}`
+* [Delete Document Tag](#Delete-Document-Tag) : `DELETE /documents/{documentId}/tags/{tagKey}`
+* [Delete Document Tag Value](#Delete-Document-Tag-Value) : `DELETE /documents/{documentId}/tags/{tagKey}/{tagValue}`
 
 ### Documents Search
 
-* [Search for Documents](api/documents/post_search_documents.md) : `POST /search`
+* [Search for Documents](#Search-For-Documents) : `POST /search`
 
 ### Miscellaneous Endpoints
 
-* [Version](api/misc/get_version.md) : `GET /version`
-* [Sites](api/misc/get_sites.md) : `GET /sites`
+* [Version](#Get-Version) : `GET /version`
+* [Sites](#Get-Sites) : `GET /sites`
 
 
 
