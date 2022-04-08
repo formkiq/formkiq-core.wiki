@@ -86,7 +86,7 @@ Returns a list of documents order by inserted date desc.
 
 ### Create New Document
 
-Creates a new Document.
+Saves a new document.
 
 **URL** : `/documents`
 
@@ -127,15 +127,6 @@ Creates a new Document.
       ]
     }
   ]
-}
-```
-
-**Data example**
-
-```json
-{
-    "username": "iloveauth@example.com",
-    "password": "abcd1234"
 }
 ```
 
