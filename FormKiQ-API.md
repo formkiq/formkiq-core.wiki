@@ -394,6 +394,18 @@ Get a document's tag by key
 
 **Auth required** : `YES`
 
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **documentId** | **String**| Document Identifier | [default to null]
+ **tagKey** | **String**| Tag Key | [default to null]
+ **siteId** | **String**| Site Identifier | [optional] [default to null]
+
+### Return type
+
+[**DocumentItemTag**](#DocumentItemTag)
+
 ## Update Document Tag Value
 
 Update the value(s) of a document's tag
@@ -403,6 +415,24 @@ Update the value(s) of a document's tag
 **Method** : `PUT`
 
 **Auth required** : `YES`
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **documentId** | **String**| Document Identifier | [default to null]
+ **tagKey** | **String**| Tag Key | [default to null]
+ **siteId** | **String**| Site Identifier | [optional] [default to null]
+
+### Request Body
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **DocumentItemTagValueBody** | [**DocumentItemTagValueBody**](#DocumentItemTagValueBody)|  |
+
+### Return type
+
+(empty response body)
 
 ## Delete Document Tag
 
@@ -414,6 +444,18 @@ Delete a document's tag
 
 **Auth required** : `YES`
 
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **documentId** | **String**| Document Identifier | [default to null]
+ **tagKey** | **String**| Tag Key | [default to null]
+ **siteId** | **String**| Site Identifier | [optional] [default to null]
+
+### Return type
+
+(empty response body)
+
 ## Delete Document Tag Value
 
 Delete a document's valid tag/value combination
@@ -423,6 +465,20 @@ Delete a document's valid tag/value combination
 **Method** : `DELETE`
 
 **Auth required** : `YES`
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **documentId** | **String**| Document Identifier | [default to null]
+ **tagKey** | **String**| Tag Key | [default to null]
+ **tagValue** | **String**| Tag Key Value | [default to null]
+ **siteId** | **String**| Site Identifier | [optional] [default to null]
+
+### Return type
+
+(empty response body)
+
 
 ## Search for Documents
 
@@ -434,6 +490,26 @@ Document search query request
 
 **Auth required** : `YES`
 
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **siteId** | **String**| Site Identifier | [optional] [default to null]
+ **limit** | **String**| Limit Results | [optional] [default to null]
+ **next** | **String**| Next page of results token | [optional] [default to null]
+ **previous** | **String**| Previous page of results token | [optional] [default to null]
+
+### Request Body
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **DocumentSearchBody** | [**DocumentSearchBody**](../Models/DocumentSearchBody.md)|  |
+
+### Return type
+
+[**DocumentSearchResults**](#DocumentSearchResults)
+
+
 ## Version
 
 Return the version of FormKiQ
@@ -444,6 +520,13 @@ Return the version of FormKiQ
 
 **Auth required** : `YES`
 
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**Version**](#Version)
+
 ## Sites
 
 Returns the list of sites the user has access to
@@ -453,6 +536,16 @@ Returns the list of sites the user has access to
 **Method** : `GET`
 
 **Auth required** : `YES`
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**Sites**](#Sites)
+
+
+# Models
 
 ## DocumentBody_documents
 
