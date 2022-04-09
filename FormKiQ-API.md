@@ -25,7 +25,7 @@ Public URLs are disabled by default and can be enabled through the CloudFormatio
 * [Delete Document Tag](#Delete-Document-Tag) : `DELETE /documents/{documentId}/tags/{tagKey}`
 * [Delete Document Tag Value](#Delete-Document-Tag-Value) : `DELETE /documents/{documentId}/tags/{tagKey}/{tagValue}`
 
-## Documents Search
+## Document Search
 
 * [Search for Documents](#Search-For-Documents) : `POST /search`
 
