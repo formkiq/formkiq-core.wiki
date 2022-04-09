@@ -192,7 +192,7 @@ Name | Type | Description  | Notes
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **DocumentBody** | [**DocumentBody**](#DocumentBody)|  |
+ **DocumentBody** | [**DocumentBody**](#DocumentBody)| Document object |
 
 ### Return type
 
@@ -377,8 +377,8 @@ Name | Type | Description  | Notes
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **DocumentItemTag** | [**DocumentItemTag**](#DocumentItemTag)|  |
- **DocumentTagsPost** | [**DocumentTagsPost**](#DocumentTagsPost)|  |
+ **DocumentItemTag** | [**DocumentItemTag**](#DocumentItemTag)| Request body to add a single tag |
+ **DocumentTagsPost** | [**DocumentTagsPost**](#DocumentTagsPost)| Request body to add multiple tags |
 
 ### Return type
 
@@ -428,7 +428,7 @@ Name | Type | Description  | Notes
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **DocumentItemTagValueBody** | [**DocumentItemTagValueBody**](#DocumentItemTagValueBody)|  |
+ **DocumentItemTagValueBody** | [**DocumentItemTagValueBody**](#DocumentItemTagValueBody)| Request body to update tag |
 
 ### Return type
 
@@ -503,7 +503,7 @@ Name | Type | Description  | Notes
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **DocumentSearchBody** | [**DocumentSearchBody**](../Models/DocumentSearchBody.md)|  |
+ **DocumentSearchBody** | [**DocumentSearchBody**](#DocumentSearchBody)| Document search request |
 
 ### Return type
 
