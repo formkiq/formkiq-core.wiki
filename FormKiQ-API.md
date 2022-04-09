@@ -186,7 +186,6 @@ Update a document details
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **documentId** | **String**| Document Identifier. | [default to null]
- **DocumentBody** | [**DocumentBody**](../Models/DocumentBody.md)|  |
  **siteId** | **String**| Site Identifier. | [optional] [default to null]
 
 ### Request Body
@@ -209,6 +208,17 @@ Delete a document
 
 **Auth required** : `YES`
 
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **documentId** | **String**| Document Identifier. | [default to null]
+ **siteId** | **String**| Site Identifier. | [optional] [default to null]
+
+### Return type
+
+(empty response body)
+
 ## Get Document Versions
 
 Get a listing of document content versions
@@ -218,6 +228,18 @@ Get a listing of document content versions
 **Method** : `GET`
 
 **Auth required** : `YES`
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **documentId** | **String**| Document Identifier. | [default to null]
+ **siteId** | **String**| Site Identifier. | [optional] [default to null]
+ **next** | **String**| Next Page Token. | [optional] [default to null]
+
+### Return type
+
+[**DocumentItemsVersions**](#DocumentItemsVersions)
 
 ### Get Document Content
 
@@ -229,6 +251,18 @@ Get a document's contents
 
 **Auth required** : `YES`
 
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **documentId** | **String**| Document Identifier. | [default to null]
+ **siteId** | **String**| Site Identifier. | [optional] [default to null]
+ **versionId** | **String**| Version Identifier | [optional] [default to null]
+
+### Return type
+
+[**DocumentContent**](#DocumentContent)
+
 ## Get Document Download URL
 
 Returns a url for the document's contents that expires (default 48 hours)
@@ -238,6 +272,19 @@ Returns a url for the document's contents that expires (default 48 hours)
 **Method** : `GET`
 
 **Auth required** : `YES`
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **documentId** | **String**| Document Identifier. | [default to null]
+ **duration** | **Integer**| Indicates the number of hours request is valid for. | [default to null]
+ **siteId** | **String**| Site Identifier. | [optional] [default to null]
+ **versionId** | **String**| Version Identifier | [optional] [default to null]
+
+### Return type
+
+[**DocumentUrl**](#DocumentUrl)
 
 ## Get Document Upload URL
 
@@ -249,6 +296,19 @@ Returns a url that can be used to upload a document that is larger than 5 MB
 
 **Auth required** : `YES`
 
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **duration** | **Integer**| Indicates the number of hours request is valid for. | [default to null]
+ **path** | **String**| The upload file&#39;s path. | [optional] [default to null]
+ **siteId** | **String**| Site Identifier. | [optional] [default to null]
+ **contentLength** | **Integer**| Indicates the size of the entity-body. | [optional] [default to null]
+
+### Return type
+
+[**DocumentUrl**](#DocumentUrl)
+
 ## Get Document Upload URL for ID
 
 Returns a url that can be used to upload documents larger than 5 MB for a specific documentId
@@ -258,6 +318,19 @@ Returns a url that can be used to upload documents larger than 5 MB for a specif
 **Method** : `GET`
 
 **Auth required** : `YES`
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **documentId** | **String**| Document Identifier. | [default to null]
+ **duration** | **Integer**| Indicates the number of hours request is valid for. | [default to null]
+ **siteId** | **String**| Site Identifier. | [optional] [default to null]
+ **contentLength** | **Integer**| Indicates the size of the entity-body. | [optional] [default to null]
+
+### Return type
+
+[**DocumentUrl**](#DocumentUrl)
 
 ## Get Tags For Document
 
@@ -269,6 +342,20 @@ Get a listing of a document's tags
 
 **Auth required** : `YES`
 
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **documentId** | **String**| Document Identifier | [default to null]
+ **siteId** | **String**| Site Identifier | [optional] [default to null]
+ **limit** | **String**| Limit Results | [optional] [default to null]
+ **next** | **String**| Next page of results token | [optional] [default to null]
+ **previous** | **String**| Previous page of results token | [optional] [default to null]
+
+### Return type
+
+[**DocumentItemsTags**](#DocumentItemsTags)
+
 ## Add Tags to Document
 
 Add tag(s) to a document
@@ -278,6 +365,24 @@ Add tag(s) to a document
 **Method** : `POST`
 
 **Auth required** : `YES`
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **documentId** | **String**| Document Identifier | [default to null]
+ **siteId** | **String**| Site Identifier | [optional] [default to null]
+
+### Request Body
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **DocumentItemTag** | [**DocumentItemTag**](#DocumentItemTag)|  |
+ **DocumentTagsPost** | [**DocumentTagsPost**](#DocumentTagsPost)|  |
+
+### Return type
+
+(empty response body)
 
 ## Get Document Tag by Key
 
