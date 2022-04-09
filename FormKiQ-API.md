@@ -181,6 +181,24 @@ Update a document details
 
 **Auth required** : `YES`
 
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **documentId** | **String**| Document Identifier. | [default to null]
+ **DocumentBody** | [**DocumentBody**](../Models/DocumentBody.md)|  |
+ **siteId** | **String**| Site Identifier. | [optional] [default to null]
+
+### Request Body
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **DocumentBody** | [**DocumentBody**](#DocumentBody)|  |
+
+### Return type
+
+[**DocumentPostResponse**](#DocumentPostResponse)
+
 ## Delete Document
 
 Delete a document
@@ -331,6 +349,57 @@ Returns the list of sites the user has access to
 
 **Auth required** : `YES`
 
+## DocumentBody_documents
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**path** | **String** | Path or Name of document | [optional] [default to null]
+**contentType** | **String** | Document Content-Type | [optional] [default to null]
+**isBase64** | **Boolean** | Is Content Base64 encoded | [optional] [default to null]
+**content** | **String** | Document content | [optional] [default to null]
+**tags** | [**List**](#WebhookBody_tags) | List of tags | [optional] [default to null]
+
+## DocumentBody
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**path** | **String** | Path or Name of document | [optional] [default to null]
+**contentType** | **String** | Document Content-Type | [optional] [default to null]
+**isBase64** | **Boolean** | Is Content Base64 encoded | [optional] [default to null]
+**content** | **String** | Document content | [default to null]
+**tags** | [**List**](#WebhookBody_tags) | List of tags | [optional] [default to null]
+**documents** | [**List**](#DocumentBody_documents) | List of related documents | [optional] [default to null]
+
+## DocumentContent
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**content** | **String** | Document content | [optional] [default to null]
+**contentUrl** | **String** | Url to document content | [optional] [default to null]
+**contentType** | **String** | Document Content-Type | [optional] [default to null]
+**isBase64** | **Boolean** | Is Content Base64 encoded | [optional] [default to null]
+
+## DocumentId
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**documentId** | **UUID** | Document Identifier | [default to null]
+**siteId** | **String** | Site Identifier | [optional] [default to null]
+
+## DocumentItem_documents
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**path** | **String** | Path or Name of document | [optional] [default to null]
+**insertedDate** | **Date** | Inserted Timestamp | [optional] [default to null]
+**checksum** | **String** | Document checksum, changes when document file changes | [optional] [default to null]
+**documentId** | **UUID** | Document Identifier | [optional] [default to null]
+**contentType** | **String** | Document Content-Type | [optional] [default to null]
+**userId** | **String** | User who added document | [optional] [default to null]
+**contentLength** | **Integer** | Document size | [optional] [default to null]
+**versionId** | **String** | Document version | [optional] [default to null]
+**belongsToDocumentId** | **String** | Parent Document Identifier | [optional] [default to null]
+
 ## DocumentItem
 
 Name | Type | Description | Notes
@@ -349,16 +418,196 @@ Name | Type | Description | Notes
 **belongsToDocumentId** | **String** | Parent Document Identifier | [optional] [default to null]
 **documents** | [**List**](#DocumentItem_documents) | List of related documents | [optional] [default to null]
 
-## DocumentItem_documents
+## DocumentItemsResults
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**path** | **String** | Path or Name of document | [optional] [default to null]
-**insertedDate** | **Date** | Inserted Timestamp | [optional] [default to null]
-**checksum** | **String** | Document checksum, changes when document file changes | [optional] [default to null]
-**documentId** | **UUID** | Document Identifier | [optional] [default to null]
-**contentType** | **String** | Document Content-Type | [optional] [default to null]
+**next** | **String** | Next page of results token | [optional] [default to null]
+**previous** | **String** | Previous page of results token | [optional] [default to null]
+**documents** | **List** | List of documents | [optional] [default to null]
+
+## DocumentItemsTags
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**next** | **String** | Next page of results token | [optional] [default to null]
+**previous** | **String** | Previous page of results token | [optional] [default to null]
+**tags** | [**List**](#DocumentItemTag) | List of tags | [optional] [default to null]
+
+## DocumentItemsVersions
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**next** | **String** | Next page of results token | [optional] [default to null]
+**versions** | [**List**](#DocumentItemVersion) | List of document versions | [optional] [default to null]
+
+## DocumentItemTag
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**insertedDate** | **String** | Inserted Timestamp | [optional] [default to null]
+**documentId** | **String** | Document Identifier | [optional] [default to null]
+**type** | **String** | Tag type | [optional] [default to null]
 **userId** | **String** | User who added document | [optional] [default to null]
-**contentLength** | **Integer** | Document size | [optional] [default to null]
-**versionId** | **String** | Document version | [optional] [default to null]
-**belongsToDocumentId** | **String** | Parent Document Identifier | [optional] [default to null]
+**value** | **String** | Tag value | [default to null]
+**values** | **List** | Tag values | [optional] [default to null]
+**key** | **String** | Tag key | [default to null]
+
+## DocumentItemTagValueBody
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**value** | **String** | Tag value | [optional] [default to null]
+**values** | **List** | Tag values | [optional] [default to null]
+
+## DocumentItemVersion
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**versionId** | **String** | Document version | [default to null]
+**lastModifiedDate** | **String** | Last modified date | [optional] [default to null]
+
+## DocumentPostResponse_documents
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**documentId** | **String** | Document Identifier | [optional] [default to null]
+**uploadUrl** | **String** | Url to upload document to | [optional] [default to null]
+
+## DocumentPostResponse
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**documentId** | **UUID** | Document Identifier | [optional] [default to null]
+**siteId** | **String** | Site Identifier | [optional] [default to null]
+**uploadUrl** | **String** | Url to upload document to | [optional] [default to null]
+**documents** | [**List**](#DocumentPostResponse_documents) | List of related documents | [optional] [default to null]
+
+## DocumentSearchBody
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**query** | [**DocumentSearchTag**](#DocumentSearchTag) |  | [default to null]
+
+## DocumentSearchItemTag
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**beginsWith** | **String** | Searches for strings that begin with | [optional] [default to null]
+**eq** | **String** | Searches for strings that eq | [optional] [default to null]
+**key** | **String** | Tag key to search | [default to null]
+
+## DocumentSearchMatchTag
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**key** | **String** | Tag key | [optional] [default to null]
+**value** | **String** | Tag value | [optional] [default to null]
+**type** | **String** | Tag type | [optional] [default to null]
+
+## DocumentSearchResults
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**next** | **String** | Next page of results token | [optional] [default to null]
+**previous** | **String** | Previous page of results token | [optional] [default to null]
+**documents** | **List** | List of search result documents | [optional] [default to null]
+
+## DocumentSearchTag
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**tag** | [**DocumentSearchItemTag**](#DocumentSearchItemTag) |  | [default to null]
+**documentIds** | **List** | List of DocumentIds to filter search results on | [optional] [default to null]
+
+## DocumentTagsPost
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**tags** | [**List**](#DocumentItemTag) | List of tags | [default to null]
+
+## DocumentUrl
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**documentId** | **String** | Document Identifier | [optional] [default to null]
+**url** | **String** | Document content url | [optional] [default to null]
+
+## Site
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**siteId** | **String** | Site Identifier | [optional] [default to null]
+**uploadEmail** | **String** | SiteId document upload email address | [optional] [default to null]
+
+## Sites
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**sites** | [**List**](#Site) |  | [optional] [default to null]
+
+## Version
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**version** | **String** | FormKiQ version | [optional] [default to null]
+**type** | **String** | FormKiQ type | [optional] [default to null]
+
+## Webhook
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**siteId** | **String** | Site Identifier | [optional] [default to null]
+**name** | **String** | Webhook name | [optional] [default to null]
+**url** | **String** | Webhook url | [optional] [default to null]
+**insertedDate** | **Date** | Inserted Timestamp | [optional] [default to null]
+**id** | **UUID** | Webhook Identifier | [optional] [default to null]
+**userId** | **String** | User who added document | [optional] [default to null]
+
+## WebhookBody_tags
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**key** | **String** | Tag key | [optional] [default to null]
+**value** | **String** | Tag value | [optional] [default to null]
+
+## WebhookBody
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**name** | **String** | Name of webhook | [default to null]
+**ttl** | **String** | Webhook time to live (expiry) | [optional] [default to null]
+**enabled** | **String** | Is webhook enabled | [optional] [default to null]
+**tags** | [**List**](#WebhookBody_tags) | List of tags | [optional] [default to null]
+
+## WebhookPostResponse
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**id** | **UUID** |  | [optional] [default to null]
+**siteId** | **String** | Site Identifier | [optional] [default to null]
+
+## WebhookResults
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**webhooks** | [**List**](#Webhook) |  | [optional] [default to null]
+
+## WebhookTag
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**insertedDate** | **String** | Inserted Timestamp | [optional] [default to null]
+**webhookId** | **String** | Webhook Identifier | [optional] [default to null]
+**type** | **String** | Tag type | [optional] [default to null]
+**userId** | **String** | User who added document | [optional] [default to null]
+**value** | **String** | Tag value | [default to null]
+**key** | **String** | Tag key | [default to null]
+
+## WebhookTags
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**next** | **String** | Next page of results token | [optional] [default to null]
+**previous** | **String** | Previous page of results token | [optional] [default to null]
+**tags** | [**List**](#WebhookTag) |  | [optional] [default to null]
