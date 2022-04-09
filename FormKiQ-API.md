@@ -46,7 +46,7 @@ Returns a list of documents order by inserted date desc
 
 **Method** : `GET`
 
-**Auth required** : YES
+**Auth required** : `YES`
 
 **Parameters**
 |Parameter|Description|
@@ -92,7 +92,7 @@ Saves a new document
 
 **Method** : `POST`
 
-**Auth required** : YES
+**Auth required** : `YES`
 
 **Parameters**
 |Parameter|Description|
@@ -158,7 +158,7 @@ Retrieves a document details
 
 **Method** : `GET`
 
-**Auth required** : YES
+**Auth required** : `YES`
 
 ### Parameters
 
@@ -179,7 +179,7 @@ Update a document details
 
 **Method** : `PATCH`
 
-**Auth required** : YES
+**Auth required** : `YES`
 
 ## Delete Document
 
@@ -189,7 +189,7 @@ Delete a document
 
 **Method** : `DELETE`
 
-**Auth required** : YES
+**Auth required** : `YES`
 
 ## Get Document Versions
 
@@ -199,7 +199,7 @@ Get a listing of document content versions
 
 **Method** : `GET`
 
-**Auth required** : YES
+**Auth required** : `YES`
 
 ### Get Document Content
 
@@ -209,7 +209,7 @@ Get a document's contents
 
 **Method** : `GET`
 
-**Auth required** : YES
+**Auth required** : `YES`
 
 ## Get Document Download URL
 
@@ -219,7 +219,7 @@ Returns a url for the document's contents that expires (default 48 hours)
 
 **Method** : `GET`
 
-**Auth required** : YES
+**Auth required** : `YES`
 
 ## Get Document Upload URL
 
@@ -229,7 +229,7 @@ Returns a url that can be used to upload a document that is larger than 5 MB
 
 **Method** : `GET`
 
-**Auth required** : YES
+**Auth required** : `YES`
 
 ## Get Document Upload URL for ID
 
@@ -239,7 +239,7 @@ Returns a url that can be used to upload documents larger than 5 MB for a specif
 
 **Method** : `GET`
 
-**Auth required** : YES
+**Auth required** : `YES`
 
 ## Get Tags For Document
 
@@ -249,7 +249,7 @@ Get a listing of a document's tags
 
 **Method** : `GET`
 
-**Auth required** : YES
+**Auth required** : `YES`
 
 ## Add Tags to Document
 
@@ -259,7 +259,7 @@ Add tag(s) to a document
 
 **Method** : `POST`
 
-**Auth required** : YES
+**Auth required** : `YES`
 
 ## Get Document Tag by Key
 
@@ -269,7 +269,7 @@ Get a document's tag by key
 
 **Method** : `GET`
 
-**Auth required** : YES
+**Auth required** : `YES`
 
 ## Update Document Tag Value
 
@@ -279,7 +279,7 @@ Update the value(s) of a document's tag
 
 **Method** : `PUT`
 
-**Auth required** : YES
+**Auth required** : `YES`
 
 ## Delete Document Tag
 
@@ -289,7 +289,7 @@ Delete a document's tag
 
 **Method** : `DELETE`
 
-**Auth required** : YES
+**Auth required** : `YES`
 
 ## Delete Document Tag Value
 
@@ -299,7 +299,7 @@ Delete a document's valid tag/value combination
 
 **Method** : `DELETE`
 
-**Auth required** : YES
+**Auth required** : `YES`
 
 ## Search for Documents
 
@@ -309,7 +309,7 @@ Document search query request
 
 **Method** : `POST`
 
-**Auth required** : YES
+**Auth required** : `YES`
 
 ## Version
 
@@ -319,7 +319,7 @@ Return the version of FormKiQ
 
 **Method** : `GET`
 
-**Auth required** : YES
+**Auth required** : `YES`
 
 ## Sites
 
@@ -329,7 +329,7 @@ Returns the list of sites the user has access to
 
 **Method** : `GET`
 
-**Auth required** : YES
+**Auth required** : `YES`
 
 ## DocumentItem
 
