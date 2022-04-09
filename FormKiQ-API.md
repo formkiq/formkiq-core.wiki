@@ -160,6 +160,17 @@ Retrieves a document details
 
 **Auth required** : YES
 
+#### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **documentId** | **String**| Document Identifier. | [required]
+ **siteId** | **String**| Site Identifier. | [optional] [default to null]
+
+#### Return type
+
+[**DocumentItem**](#DocumentItem)
+
 ### Update Document
 
 Update a document details
@@ -319,3 +330,22 @@ Returns the list of sites the user has access to
 **Method** : `GET`
 
 **Auth required** : YES
+
+# DocumentItem
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**next** | **String** | Next page of results token | [optional] [default to null]
+**previous** | **String** | Previous page of results token | [optional] [default to null]
+**siteId** | **String** | Site Identifier | [optional] [default to null]
+**path** | **String** | Path or Name of document | [default to null]
+**insertedDate** | **Date** | Inserted Timestamp | [optional] [default to null]
+**checksum** | **String** | Document checksum, changes when document file changes | [optional] [default to null]
+**documentId** | **UUID** | Document Identifier | [default to null]
+**contentType** | **String** | Document Content-Type | [optional] [default to null]
+**userId** | **String** | User who added document | [optional] [default to null]
+**contentLength** | **Integer** | Document size | [optional] [default to null]
+**versionId** | **String** | Document version | [optional] [default to null]
+**belongsToDocumentId** | **String** | Parent Document Identifier | [optional] [default to null]
+**documents** | [**List**](DocumentItem_documents.md) | List of related documents | [optional] [default to null]
