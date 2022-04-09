@@ -40,7 +40,7 @@ Public URLs are disabled by default and can be enabled through the CloudFormatio
 ## API Details
 
 ### Get Document Listing
-Returns a list of documents order by inserted date desc.
+Returns a list of documents order by inserted date desc
 
 **URL** : `/documents`
 
@@ -86,7 +86,7 @@ Returns a list of documents order by inserted date desc.
 
 ### Create New Document
 
-Saves a new document.
+Saves a new document
 
 **URL** : `/documents`
 
@@ -149,3 +149,173 @@ Saves a new document.
   ]
 }
 ```
+
+### Get Document by Id
+
+Retrieves a document details
+
+**URL** : `/documents/{documentId}`
+
+**Method** : `GET`
+
+**Auth required** : YES
+
+### Update Document
+
+Update a document details
+
+**URL** : `/documents/{documentId}`
+
+**Method** : `PATCH`
+
+**Auth required** : YES
+
+### Delete Document
+
+Delete a document
+
+**URL** : `/documents/{documentId}`
+
+**Method** : `DELETE`
+
+**Auth required** : YES
+
+### Get Document Versions
+
+Get a listing of document content versions
+
+**URL** : `/documents/{documentId}/versions`
+
+**Method** : `GET`
+
+**Auth required** : YES
+
+### Get Document Content
+
+Get a document's contents
+
+**URL** : `/documents/{documentId}/content`
+
+**Method** : `GET`
+
+**Auth required** : YES
+
+### Get Document Download URL
+
+Returns a url for the document's contents that expires (default 48 hours)
+
+**URL** : `/documents/{documentId}/url`
+
+**Method** : `GET`
+
+**Auth required** : YES
+
+### Get Document Upload URL
+
+Returns a url that can be used to upload a document that is larger than 5 MB
+
+**URL** : `/documents/upload`
+
+**Method** : `GET`
+
+**Auth required** : YES
+
+### Get Document Upload URL for ID
+
+Returns a url that can be used to upload documents larger than 5 MB for a specific documentId
+
+**URL** : `/documents/{documentId}/upload`
+
+**Method** : `GET`
+
+**Auth required** : YES
+
+### Get Tags For Document
+
+Get a listing of a document's tags
+
+**URL** : `/documents/{documentId}/tags`
+
+**Method** : `GET`
+
+**Auth required** : YES
+
+### Add Tags to Document
+
+Add tag(s) to a document
+
+**URL** : `/documents/{documentId}/tags`
+
+**Method** : `POST`
+
+**Auth required** : YES
+
+### Get Document Tag by Key
+
+Get a document's tag by key
+
+**URL** : `/documents/{documentId}/tags/{tagKey}`
+
+**Method** : `GET`
+
+**Auth required** : YES
+
+### Update Document Tag Value
+
+Update the value(s) of a document's tag
+
+**URL** : `/documents/{documentId}/tags/{tagKey}`
+
+**Method** : `PUT`
+
+**Auth required** : YES
+
+### Delete Document Tag
+
+Delete a document's tag
+
+**URL** : `/documents/{documentId}/tags/{tagKey}`
+
+**Method** : `DELETE`
+
+**Auth required** : YES
+
+### Delete Document Tag Value
+
+Delete a document's valid tag/value combination
+
+**URL** : `/documents/{documentId}/tags/{tagKey}/{tagValue}`
+
+**Method** : `DELETE`
+
+**Auth required** : YES
+
+### Search for Documents
+
+Document search query request
+
+**URL** : `/search`
+
+**Method** : `POST`
+
+**Auth required** : YES
+
+### Version
+
+Return the version of FormKiQ
+
+**URL** : `/version`
+
+**Method** : `GET`
+
+**Auth required** : YES
+
+### Sites
+
+Returns the list of sites the user has access to
+
+**URL** : `/sites`
+
+**Method** : `GET`
+
+**Auth required** : YES
