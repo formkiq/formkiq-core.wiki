@@ -347,4 +347,18 @@ Name | Type | Description | Notes
 **contentLength** | **Integer** | Document size | [optional] [default to null]
 **versionId** | **String** | Document version | [optional] [default to null]
 **belongsToDocumentId** | **String** | Parent Document Identifier | [optional] [default to null]
-**documents** | [**List**](DocumentItem_documents.md) | List of related documents | [optional] [default to null]
+**documents** | [**List**](#DocumentItem_documents) | List of related documents | [optional] [default to null]
+
+## DocumentItem_documents
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**path** | **String** | Path or Name of document | [optional] [default to null]
+**insertedDate** | **Date** | Inserted Timestamp | [optional] [default to null]
+**checksum** | **String** | Document checksum, changes when document file changes | [optional] [default to null]
+**documentId** | **UUID** | Document Identifier | [optional] [default to null]
+**contentType** | **String** | Document Content-Type | [optional] [default to null]
+**userId** | **String** | User who added document | [optional] [default to null]
+**contentLength** | **Integer** | Document size | [optional] [default to null]
+**versionId** | **String** | Document version | [optional] [default to null]
+**belongsToDocumentId** | **String** | Parent Document Identifier | [optional] [default to null]
