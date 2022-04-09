@@ -48,41 +48,21 @@ Returns a list of documents order by inserted date desc
 
 **Auth required** : `YES`
 
-**Parameters**
-|Parameter|Description|
-|--------------|--------------------------|
-| date | The inserted date of documents to return (yyyy-MM-dd) |
-| tz | The timezone the date parameter is in (-0600) |
-| next | Token to get the next set of documents |
-| previous | Token to get the previous set of documents |
-| siteId | Site Identifer |
-| limit | The number of documents to return |
+### Parameters
 
-### Success Response
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **date** | **String**| Fetch documents inserted on a certain date (yyyy-MM-dd) | [optional] [default to null]
+ **tz** | **String**| UTC offset to apply to date parameter (IE: -0600) | [optional] [default to null]
+ **next** | **String**| Next pagination of documents token | [optional] [default to null]
+ **previous** | **String**| Previous pagination of documents token | [optional] [default to null]
+ **siteId** | **String**| Site Identifier. | [optional] [default to null]
+ **limit** | **String**| Limit Results | [optional] [default to null]
 
-**Code** : `200 OK`
+### Return type
 
-**Content example**
+[**DocumentItemsResults**](#DocumentItemsResults)
 
-```json
-{
-  "next": "string",
-  "previous": "string",
-  "documents": [
-    {
-      "siteId": "string",
-      "path": "string",
-      "insertedDate": "2022-04-08T21:48:43.494Z",
-      "checksum": "string",
-      "documentId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-      "contentType": "string",
-      "userId": "string",
-      "contentLength": 0,
-      "versionId": "string"
-    }
-  ]
-}
-```
 
 ## Create New Document
 
@@ -94,61 +74,22 @@ Saves a new document
 
 **Auth required** : `YES`
 
-**Parameters**
-|Parameter|Description|
-|--------------|--------------------------|
-| siteId | Site Identifer |
+### Parameters
 
-**Data constraints**
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **siteId** | **String**| Site Identifier. | [optional] [default to null]
 
-```json
-{
-  "path": "string",
-  "contentType": "string",
-  "isBase64": true,
-  "content": "string",
-  "tags": [
-    {
-      "key": "string",
-      "value": "string"
-    }
-  ],
-  "documents": [
-    {
-      "path": "string",
-      "contentType": "string",
-      "isBase64": true,
-      "content": "string",
-      "tags": [
-        {
-          "key": "string",
-          "value": "string"
-        }
-      ]
-    }
-  ]
-}
-```
+### Request Body
 
-### Success Response
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **DocumentBody** | [**DocumentBody**](#DocumentBody)| Document object |
 
-**Code** : `200 OK`
+### Return type
 
-**Content example**
+[**DocumentPostResponse**](#DocumentPostResponse)
 
-```json
-{
-  "documentId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  "siteId": "string",
-  "uploadUrl": "string",
-  "documents": [
-    {
-      "documentId": "string",
-      "uploadUrl": "string"
-    }
-  ]
-}
-```
 
 ## Get Document by Id
 
