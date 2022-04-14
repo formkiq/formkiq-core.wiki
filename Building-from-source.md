@@ -67,4 +67,4 @@ To Undeploy to an AWS Account:
 ./gradlew undeploy
 ```
 
-** NOTE ** the `./gradlew undeploy` command may require multiple invocations to fully undeploy
+** NOTE ** `./gradlew undeploy` command may require multiple invocations to fully undeploy
