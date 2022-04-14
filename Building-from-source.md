@@ -13,15 +13,58 @@ FormKiQ-Core was built using Java and JavaScript languages. In order to build fr
 * [YQ 3.4+](https://github.com/mikefarah/yq)
 
 ## Running Build
-FormKiQ-Core uses [Gradle](https://gradle.org) as the main build tool. Make sure you are in the `formkiq-core` root folder and run:
+
+FormKiQ-Core uses [Gradle](https://gradle.org) as the main build tool. 
+
+To compile:
+
 ```
 ./gradlew clean build
 ```
 
-## Build Artifacts
+Building configuration is controlled through the `gradle.properties` file located in the root folder.
+
+### Gradle parameters
+
+```
+# gradle.properties
+#
+# testregion - the name of the AWS Region to deploy to (us-east-1,us-east-2,etc)
+# testappenvironment - the name of the FormKiQ App Environment (test,prd,dev)
+
+# testprofile - the name of the AWS CLI profile (https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-profiles.html)
+# testadminemail - an email address that administration account will be setup under
+#
+```
+
+`testregion` & `testappenvironment` are required for the `./gradlew build` task.
+
+`testprofile` & `testadminemail` are required for the `./gradlew deploy` task.
+
+
+### Build Artifacts
+
 After a successful build all the artifacts will be placed in the build/distributions/formkiq-core. The build artifacts generated are:
+
 |Parameter|Description|
 |--------------|--------------------------|
 | formkiq-core-${version}.zip | The zip file attached to all releases, contains all files in the `sam` directory |
 | sam | Template files that can be used to create formkiq-core using [AWS SAM](https://docs.aws.amazon.com/serverless-application-model) |
-| sar | Template files that can be used to create applications in the [AWS Serverless Application Repository](https://aws.amazon.com/serverless/serverlessrepo) |
+
+## Deploy Build to AWS
+
+After a successful `./gradlew build` FormKiQ can be deployed to an AWS account (provided all the [Gradle Parameters](#gradle-parameters) are configured):
+
+To Deploy to an AWS Account:
+
+```
+./gradlew deploy
+```
+
+To Undeploy to an AWS Account:
+
+```
+./gradlew undeploy
+```
+
+** NOTE ** the `./gradlew undeploy` command may require multiple invocations to fully undeploy
