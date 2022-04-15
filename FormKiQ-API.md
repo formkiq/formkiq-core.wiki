@@ -423,7 +423,7 @@ Name | Type | Description  | Notes
 
 ## Search for Documents
 
-Document search query request
+Document search query request, using tags; also includes a filter for specific DocumentIds (up to 100)
 
 **URL** : `/search`
 
