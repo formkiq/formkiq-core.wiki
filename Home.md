@@ -1,6 +1,6 @@
 Welcome to the FormKiQ Core wiki!
 
-### [FormKiQ API](https://github.com/formkiq/formkiq-core/wiki/FormKiQ-API)
+### [FormKiQ API](https://docs.formkiq.com/docs/1.6.0/reference/README.html#api-reference)
 FormKiQ OpenAPI Spec
 
 ### [FormKiQ Core Demo](https://github.com/formkiq/formkiq-core/wiki/FormKiQ-Core-Demo)
